@@ -1,0 +1,106 @@
+/**
+ * Projeto Físico Atlético — bloco de 12 semanas (depois do 1º mês de adaptação).
+ * Objetivo: perder gordura ganhando músculo, com foco em "formato em V"
+ * (ombros largos, costas largas, peito cheio, cintura menor) sem deixar a perna para trás.
+ */
+import type { ItemRotina } from '../lib/types'
+
+const i = (exId: string, series: number, repMin: number, repMax: number, descansoSeg: number, extra: Partial<ItemRotina> = {}): ItemRotina =>
+  ({ exId, series, repMin, repMax, descansoSeg, ...extra })
+
+/** Treinos de força do bloco (séries fixas: 4 nos grandes, 3 nos acessórios) */
+export const BLOCO = {
+  'plano-sup-a': {
+    subtitulo: 'Peito, costas em largura, ombro lateral e posterior, braços (~60 min)',
+    itens: [
+      i('Dumbbell_Bench_Press', 4, 8, 12, 120),
+      i('Cable_Crossover', 3, 10, 15, 60, { nota: 'de cima para baixo' }),
+      i('Pullups', 4, 5, 10, 120, { nota: '(com elástico ou só a descida, se precisar)' }),
+      i('One-Arm_Dumbbell_Row', 4, 8, 12, 90),
+      i('Side_Lateral_Raise', 3, 12, 20, 45, { nota: '· bi-set com o face pull' }),
+      i('Face_Pull', 3, 15, 20, 60, { nota: '· logo depois da elevação lateral' }),
+      i('EZ-Bar_Curl', 3, 10, 12, 45, { nota: '· bi-set com o tríceps' }),
+      i('Standing_Dumbbell_Triceps_Extension', 3, 10, 12, 60, { nota: '· logo depois da rosca' }),
+      i('Plank', 3, 30, 45, 45, { unidade: 'seg' }),
+    ],
+  },
+  'plano-sup-b': {
+    subtitulo: 'Peito alto, costas, ombro completo e braços (~55 min)',
+    itens: [
+      i('Incline_Dumbbell_Press', 4, 8, 12, 120),
+      i('Seated_Cable_Rows', 4, 8, 12, 90),
+      i('Arnold_Dumbbell_Press', 3, 10, 12, 90),
+      i('Underhand_Cable_Pulldowns', 4, 8, 12, 90),
+      i('Side_Lateral_Raise', 4, 12, 20, 45),
+      i('EZ-Bar_Skullcrusher', 3, 10, 12, 60),
+      i('Pallof_Press', 3, 10, 12, 45, { nota: 'cada lado' }),
+    ],
+  },
+  'plano-inf-a': {
+    subtitulo: 'Curto (~35 min): frente da coxa, posteriores e panturrilha',
+    itens: [
+      i('Goblet_Squat', 4, 8, 12, 120),
+      i('Stiff-Legged_Dumbbell_Deadlift', 4, 8, 12, 120),
+      i('Dumbbell_Lunges', 3, 10, 12, 90, { nota: 'cada perna' }),
+      i('Standing_Dumbbell_Calf_Raise', 4, 10, 15, 45),
+    ],
+  },
+  'plano-inf-b': {
+    subtitulo: 'Curto (~35 min): posteriores, glúteos e uma perna de cada vez',
+    itens: [
+      i('Romanian_Deadlift', 4, 8, 12, 120),
+      i('Split_Squat_with_Dumbbells', 3, 8, 12, 90, { nota: 'cada perna' }),
+      i('Butt_Lift_Bridge', 3, 10, 15, 60),
+      i('Dumbbell_Seated_One-Leg_Calf_Raise', 4, 10, 15, 45, { nota: 'cada perna' }),
+    ],
+  },
+} as const
+
+export const SEMANAS_PROJETO = 12
+
+export interface Fase {
+  nome: string
+  semanas: [number, number]
+  resumo: string
+  treino: string
+  deload?: boolean
+}
+
+export const FASES: Fase[] = [
+  {
+    nome: 'Base', semanas: [1, 5],
+    resumo: 'Subir as cargas toda semana com técnica limpa.',
+    treino: 'Termine cada série com 2 repetições sobrando. Bateu o topo das repetições em todas as séries? Suba a carga.',
+  },
+  {
+    nome: 'Semana leve', semanas: [6, 6], deload: true,
+    resumo: 'Recuperar para voltar mais forte. Não é preguiça: é parte do plano.',
+    treino: 'Metade das séries, mesma carga. Saia do treino sentindo que dava para mais.',
+  },
+  {
+    nome: 'Intensificação', semanas: [7, 11],
+    resumo: 'Mais esforço por série: é aqui que o corpo mais muda.',
+    treino: 'Na última série de cada exercício, vá até sobrar só 1 repetição (com técnica). Nas outras, 2 sobrando.',
+  },
+  {
+    nome: 'Fechamento', semanas: [12, 12],
+    resumo: 'Fotos, medidas e testes de carga para comparar com o começo.',
+    treino: 'Séries normais. No fim da semana, tire as fotos e registre peso e cintura.',
+  },
+]
+
+export function faseDaSemana(semana: number): Fase {
+  return FASES.find((f) => semana >= f.semanas[0] && semana <= f.semanas[1]) ?? FASES[FASES.length - 1]
+}
+
+/** Metas realistas para 12 semanas (com dieta em déficit e constância de ~80%) */
+export const METAS = [
+  { titulo: 'Cintura', meta: '−4 a −8 cm', como: 'Medida 1x por semana, na altura do umbigo' },
+  { titulo: 'Peso', meta: '−4 a −7 kg (0,5–0,8% por semana)', como: 'Média semanal; a balança do dia oscila' },
+  { titulo: 'Força', meta: '+20 a +30% nos exercícios grandes', como: 'Supino, remada, barra fixa, agachamento e terra romeno' },
+  { titulo: 'Barra fixa', meta: 'De 0–3 para 6–8 repetições limpas', como: 'Se ainda usa elástico, a meta é largar o elástico' },
+  { titulo: 'Corrida', meta: '20–30 min correndo direto', como: 'Fase 5 da corrida a partir da semana 9' },
+  { titulo: 'Visual', meta: 'Ombros e costas mais largos, abdômen começando a aparecer', como: 'Fotos nas semanas 4, 8 e 12, mesma luz e horário' },
+]
+
+export const CHECKPOINTS = [4, 8, 12]

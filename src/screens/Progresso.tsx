@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useSearchParams } from 'react-router-dom'
+import { AbaProjeto } from '../components/Projeto'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { db, exportarTudo, importarTudo } from '../lib/db'
@@ -10,15 +12,17 @@ import { e1rm } from '../lib/treino'
 import { Titulo, Abas, Card, Botao, BotaoIcone, Aviso, Esqueleto, Secao, Chip } from '../components/ui'
 import type { Foto } from '../lib/types'
 
-type Aba = 'corpo' | 'cargas' | 'fotos' | 'dados'
+type Aba = 'projeto' | 'corpo' | 'cargas' | 'fotos' | 'dados'
 
 export default function Progresso() {
-  const [aba, setAba] = useState<Aba>('corpo')
+  const [params] = useSearchParams()
+  const [aba, setAba] = useState<Aba>((params.get('aba') as Aba) ?? 'projeto')
   return (
     <div>
       <Titulo sub="Tudo guardado só neste aparelho">Progresso</Titulo>
-      <Abas abas={[{ id: 'corpo', nome: 'Corpo' }, { id: 'cargas', nome: 'Cargas' }, { id: 'fotos', nome: 'Fotos' }, { id: 'dados', nome: 'Backup' }]} ativa={aba} onChange={setAba} />
+      <Abas abas={[{ id: 'projeto', nome: 'Projeto' }, { id: 'corpo', nome: 'Corpo' }, { id: 'cargas', nome: 'Cargas' }, { id: 'fotos', nome: 'Fotos' }, { id: 'dados', nome: 'Backup' }]} ativa={aba} onChange={setAba} />
       <div className="mt-4">
+        {aba === 'projeto' && <AbaProjeto />}
         {aba === 'corpo' && <Corpo />}
         {aba === 'cargas' && <Cargas />}
         {aba === 'fotos' && <Fotos />}

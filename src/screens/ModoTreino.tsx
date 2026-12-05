@@ -4,7 +4,8 @@ import { useTreino, e1rm, sugerirAumento, type ItemAtivo } from '../lib/treino'
 import { useExercicios, exPorId, MUSCULO_PT } from '../lib/exercicios'
 import { useAjustes, useAgora, useTelaLigada } from '../lib/hooks'
 import { db } from '../lib/db'
-import { duracao, semanaDoPlano } from '../lib/datas'
+import { duracao } from '../lib/datas'
+import { semanaCorrida, estadoProjeto } from '../lib/projeto'
 import { faseCorrida } from '../content/plano'
 import { vibrar, confeteRecorde } from '../lib/efeitos'
 import type { Exercicio, SerieFeita, Sessao } from '../lib/types'
@@ -29,6 +30,7 @@ export default function ModoTreino() {
   const lista = useExercicios()
   const agora = useAgora(1000)
   const tela = useTelaLigada(!!ativa && aj.telaLigada)
+  const projetoAtivo = estadoProjeto(aj)
 
   const [anteriores, setAnteriores] = useState<Anteriores>({})
   const [melhores, setMelhores] = useState<Record<string, number>>({})
@@ -178,6 +180,11 @@ export default function ModoTreino() {
       </nav>
 
       <main className="flex-1 px-3 pb-40">
+        {projetoAtivo && ativa.tipo === 'forca' && (
+          <p className={cx('mb-3 rounded-2xl p-3 text-sm', projetoAtivo.deload ? 'bg-info/10' : 'bg-amber/10')}>
+            <strong>Semana {projetoAtivo.semana} · {projetoAtivo.fase.nome}:</strong> {projetoAtivo.fase.treino}
+          </p>
+        )}
         {precisaAgua && (
           <Aviso className="mb-3">
             <div className="flex items-center justify-between gap-3">
@@ -301,7 +308,7 @@ function ExercicioAtual(p: {
             {ex.secundarios.length > 0 && <> · {ex.secundarios.slice(0, 3).map((m) => MUSCULO_PT[m]).join(', ')}</>}
           </p>
           <p className="tnum mt-1 text-sm text-tx2">
-            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaDoPlano(aj.inicioPlano))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
+            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaCorrida(aj))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
           </p>
           <div className="mt-2 flex gap-2">
             <Botao variante="secundario" className="min-h-11 flex-1 px-3 text-sm" icone="livro" onClick={p.onComoFazer}>Como fazer</Botao>

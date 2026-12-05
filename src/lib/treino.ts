@@ -21,7 +21,7 @@ export interface SessaoAtiva {
 interface Estado {
   ativa: SessaoAtiva | null
   descanso: { fim: number; total: number } | null
-  iniciar: (rotina: Rotina, semana: number) => void
+  iniciar: (rotina: Rotina, semana: number, deload?: boolean) => void
   iniciarLivre: () => void
   setIdx: (i: number) => void
   atualizarSerie: (exId: string, idx: number, p: Partial<SerieFeita>) => void
@@ -48,8 +48,8 @@ export const useTreino = create<Estado>()(
     (set, get) => ({
       ativa: null,
       descanso: null,
-      iniciar: (rotina, semana) => {
-        const itens = rotina.itens.map((it) => ({ ...it, seriesAlvo: seriesDaSemana(it, rotina, semana) }))
+      iniciar: (rotina, semana, deload = false) => {
+        const itens = rotina.itens.map((it) => ({ ...it, seriesAlvo: seriesDaSemana(it, rotina, semana, deload) }))
         set({
           ativa: { id: uid(), rotinaId: rotina.id, nome: rotina.nome, tipo: rotina.tipo, inicio: Date.now(), itens, series: seriesIniciais(itens), idx: 0, ultimaAgua: Date.now() },
           descanso: null,

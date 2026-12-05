@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Agua, Ajustes, Escolha, Foto, Medida, Refeicao, Rotina, Sessao } from './types'
 import { segundaDaSemana, hojeISO } from './datas'
+import { BLOCO } from '../content/projeto'
 import { SUP_B_V1, INF_A_V1, INF_B_V1, PRANCHA, PALLOF, CIRCUITO_CORE, CROSSOVER, BARRA_FIXA } from '../content/plano'
 
 class ForjaDB extends Dexie {
@@ -113,6 +114,18 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       if (r && novo && r.itens.map((i) => i.exId).join('|') === v1.join('|')) {
         await db.rotinas.put({ ...r, itens: novo.itens, subtitulo: novo.subtitulo })
       }
+    }
+    // Projeto de 12 semanas: treinos de força revisados (séries fixas) e início do projeto (uma vez só)
+    const aj5 = await db.ajustes.get('app')
+    if (aj5 && !(aj5.migracoes ?? []).includes('bloco12-v1')) {
+      for (const id of ['plano-sup-a', 'plano-sup-b', 'plano-inf-a', 'plano-inf-b'] as const) {
+        const r = await db.rotinas.get(id)
+        if (r) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, progressaoPlano: false, itens: BLOCO[id].itens.map((x) => ({ ...x })) })
+      }
+      await db.ajustes.update('app', {
+        migracoes: [...(aj5.migracoes ?? []), 'bloco12-v1'],
+        projeto: aj5.projeto ?? { inicio: segundaDaSemana(hojeISO()) },
+      })
     }
   })
 }

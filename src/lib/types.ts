@@ -134,6 +134,8 @@ export interface Ajustes {
   planoAtivo?: string
   /** migrações de conteúdo já aplicadas (para não repetir) */
   migracoes?: string[]
+  /** Projeto de 12 semanas (segunda-feira da semana 1) */
+  projeto?: { inicio: string }
 }
 
 /** Variação escolhida para uma refeição do plano num dia */
