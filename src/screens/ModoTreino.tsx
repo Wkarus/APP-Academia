@@ -4,7 +4,8 @@ import { useTreino, e1rm, sugerirAumento, type ItemAtivo } from '../lib/treino'
 import { useExercicios, exPorId, MUSCULO_PT } from '../lib/exercicios'
 import { useAjustes, useAgora, useTelaLigada } from '../lib/hooks'
 import { db } from '../lib/db'
-import { duracao, semanaDoPlano } from '../lib/datas'
+import { duracao } from '../lib/datas'
+import { semanaCorrida, estadoProjeto } from '../lib/projeto'
 import { faseCorrida } from '../content/plano'
 import { vibrar, confeteRecorde } from '../lib/efeitos'
 import type { Exercicio, SerieFeita, Sessao } from '../lib/types'
@@ -29,6 +30,7 @@ export default function ModoTreino() {
   const lista = useExercicios()
   const agora = useAgora(1000)
   const tela = useTelaLigada(!!ativa && aj.telaLigada)
+  const projetoAtivo = estadoProjeto(aj)
 
   const [anteriores, setAnteriores] = useState<Anteriores>({})
   const [melhores, setMelhores] = useState<Record<string, number>>({})
@@ -58,6 +60,21 @@ export default function ModoTreino() {
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ids])
+
+  // Preenche carga e repetições com os valores do último treino (editáveis)
+  useEffect(() => {
+    if (!ativa) return
+    for (const it of ativa.itens) {
+      const ant = anteriores[it.exId]
+      if (!ant?.length) continue
+      for (const s of ativa.series) {
+        if (s.exId !== it.exId || s.feita || s.kg != null || s.reps != null) continue
+        const a = ant[s.idx] ?? ant[ant.length - 1]
+        st.atualizarSerie(s.exId, s.idx, { kg: a.kg, reps: a.reps })
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anteriores])
 
   // Lembrete de hidratação no modo cuidado
   const precisaAgua = !!ativa && aj.modoCuidado && agora - ativa.ultimaAgua > LEMBRETE_AGUA_MIN * 60000
@@ -163,6 +180,11 @@ export default function ModoTreino() {
       </nav>
 
       <main className="flex-1 px-3 pb-40">
+        {projetoAtivo && ativa.tipo === 'forca' && (
+          <p className={cx('mb-3 rounded-2xl p-3 text-sm', projetoAtivo.deload ? 'bg-info/10' : 'bg-amber/10')}>
+            <strong>Semana {projetoAtivo.semana} · {projetoAtivo.fase.nome}:</strong> {projetoAtivo.fase.treino}
+          </p>
+        )}
         {precisaAgua && (
           <Aviso className="mb-3">
             <div className="flex items-center justify-between gap-3">
@@ -286,8 +308,14 @@ function ExercicioAtual(p: {
             {ex.secundarios.length > 0 && <> · {ex.secundarios.slice(0, 3).map((m) => MUSCULO_PT[m]).join(', ')}</>}
           </p>
           <p className="tnum mt-1 text-sm text-tx2">
-            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaDoPlano(aj.inicioPlano))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
+            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaCorrida(aj))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
           </p>
+          {item.unilateral && aj.ladoFraco && !cardio && (
+            <p className="mt-1 text-sm text-amber">
+              Um lado por vez: comece pelo {aj.ladoFraco}; o outro faz as mesmas repetições.
+              {(item.extraAplicado ?? 0) > 0 && ` A última série é só do ${aj.ladoFraco}.`}
+            </p>
+          )}
           <div className="mt-2 flex gap-2">
             <Botao variante="secundario" className="min-h-11 flex-1 px-3 text-sm" icone="livro" onClick={p.onComoFazer}>Como fazer</Botao>
             <BotaoIcone icone="trocar" rotulo="Trocar exercício" onClick={p.onTrocar} className="h-11 w-11" />
@@ -318,21 +346,21 @@ function ExercicioAtual(p: {
               key={s.idx}
               className={cx('grid grid-cols-[2.25rem_1fr_4.5rem_4.5rem_3.25rem] items-center gap-2 rounded-2xl px-1 py-1.5 transition-colors duration-200', s.feita && 'bg-ok/10')}
             >
-              <span className="tnum text-center font-display text-xl font-bold">{s.recorde ? <span className="text-amber" title="Recorde pessoal">★</span> : s.idx + 1}</span>
+              <span className="tnum text-center font-display text-xl font-bold">
+                {s.recorde ? <span className="text-amber" title="Recorde pessoal">★</span>
+                  : aj.ladoFraco && (item.extraAplicado ?? 0) > 0 && s.idx >= item.seriesAlvo - (item.extraAplicado ?? 0)
+                    ? <span className="text-amber" title={`Só o lado ${aj.ladoFraco}`}>{aj.ladoFraco === 'esquerdo' ? 'E' : 'D'}</span>
+                    : s.idx + 1}
+              </span>
               <span className="tnum truncate text-sm text-tx2">{ant ? (cardio ? `${ant.reps} min` : `${fmt(ant.kg)} kg × ${ant.reps}`) : '—'}</span>
               {cardio || item.unidade === 'seg' ? (
                 <span className="text-center text-tx2">—</span>
               ) : (
-                <input
-                  inputMode="decimal"
-                  aria-label={`Carga da série ${s.idx + 1} em kg`}
+                <CampoKg
+                  rotulo={`Carga da série ${s.idx + 1} em kg`}
                   placeholder={ant?.kg != null ? fmt(ant.kg) : 'kg'}
-                  value={fmt(s.kg)}
-                  onChange={(e) => {
-                    const v = e.target.value.replace(',', '.')
-                    st.atualizarSerie(s.exId, s.idx, { kg: v === '' ? null : Number(v) || 0 })
-                  }}
-                  className="tnum h-12 w-full rounded-xl bg-s2 text-center text-lg font-semibold text-tx placeholder:text-tx2/60"
+                  valor={s.kg}
+                  onMudar={(kg) => st.atualizarSerie(s.exId, s.idx, { kg })}
                 />
               )}
               <input
@@ -361,8 +389,35 @@ function ExercicioAtual(p: {
           </div>
         )}
       </div>
-      <p className="mt-2 px-1 text-xs text-tx2">Toque em ✓ com o campo vazio para repetir a carga anterior. Toque na animação para ampliar.</p>
+      <p className="mt-2 px-1 text-xs text-tx2">Carga e repetições do último treino já vêm preenchidas — ajuste se mudou e toque em ✓. Cada série marcada é salva na hora.</p>
     </section>
+  )
+}
+
+/** Campo de carga que aceita vírgula (ex.: 22,5) sem perder o que está sendo digitado */
+function CampoKg({ rotulo, placeholder, valor, onMudar }: { rotulo: string; placeholder: string; valor: number | null; onMudar: (kg: number | null) => void }) {
+  const [texto, setTexto] = useState(fmt(valor))
+  const [focado, setFocado] = useState(false)
+  useEffect(() => {
+    if (!focado) setTexto(fmt(valor))
+  }, [valor, focado])
+  return (
+    <input
+      inputMode="decimal"
+      aria-label={rotulo}
+      placeholder={placeholder}
+      value={texto}
+      onFocus={() => setFocado(true)}
+      onBlur={() => setFocado(false)}
+      onChange={(e) => {
+        const t = e.target.value.replace(/[^0-9.,]/g, '')
+        setTexto(t)
+        const v = t.replace(',', '.')
+        if (v === '') onMudar(null)
+        else if (!Number.isNaN(Number(v))) onMudar(Number(v))
+      }}
+      className="tnum h-12 w-full rounded-xl bg-s2 text-center text-lg font-semibold text-tx placeholder:text-tx2/60"
+    />
   )
 }
 
@@ -384,6 +439,7 @@ function Resumo({ sessao, onFechar }: { sessao: Sessao; onFechar: () => void }) 
           {recordes.map((r, i) => <li key={i} className="rounded-xl bg-amber/10 p-2">★ {exPorId(r.exId)?.nome}: {fmt(r.kg)} kg × {r.reps}</li>)}
         </ul>
       )}
+      {sessao.seriesSalvas && <p className="rounded-xl bg-ok/10 p-3 text-center text-sm">Número de séries salvo na rotina — da próxima vez já vem assim.</p>}
       <Botao grande onClick={() => { onFechar(); setTimeout(() => (location.hash = '#/dieta?agora=1'), 0) }} icone="prato">O que comer agora</Botao>
       <Botao grande variante="secundario" onClick={onFechar}>Voltar para Hoje</Botao>
     </div>

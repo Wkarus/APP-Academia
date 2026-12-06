@@ -48,6 +48,10 @@ export interface ItemRotina {
   minutos?: number
   /** 'seg' = exercício por tempo (ex.: prancha); repMin/repMax viram segundos */
   unidade?: 'seg'
+  /** exercício de um braço/perna por vez */
+  unilateral?: boolean
+  /** séries extras só para o lado mais fraco (quando definido em Ajustes) */
+  extraLadoFraco?: number
   nota?: string
 }
 
@@ -84,9 +88,11 @@ export interface Sessao {
   series: SerieFeita[]
   cardioMin?: number
   nota?: string
+  /** só no resumo: o número de séries foi salvo na rotina */
+  seriesSalvas?: boolean
 }
 
-export interface Medida { id?: number; data: string; peso?: number; cintura?: number }
+export interface Medida { id?: number; data: string; peso?: number; cintura?: number; bracoE?: number; bracoD?: number }
 export interface Foto { id?: number; data: string; blob: Blob; nota?: string }
 export interface Refeicao {
   id?: number
@@ -132,6 +138,10 @@ export interface Ajustes {
   planoAtivo?: string
   /** migrações de conteúdo já aplicadas (para não repetir) */
   migracoes?: string[]
+  /** Projeto de 12 semanas (segunda-feira da semana 1) */
+  projeto?: { inicio: string }
+  /** lado mais fraco para corrigir assimetria */
+  ladoFraco?: 'esquerdo' | 'direito' | null
 }
 
 /** Variação escolhida para uma refeição do plano num dia */

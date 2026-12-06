@@ -15,6 +15,8 @@ import { ChecklistPreTreino } from '../components/ChecklistPreTreino'
 import { hojeISO } from '../lib/datas'
 import { BotaoComerAgora } from '../components/ComerAgora'
 import { useDiaRefeicoes } from '../lib/refeicoesDia'
+import { useProjeto } from '../lib/projeto'
+import { CardProjeto } from '../components/Projeto'
 
 export default function Hoje() {
   const aj = useAjustes()
@@ -37,6 +39,7 @@ export default function Hoje() {
   const kcal = refeicoes.filter((r) => !r.pulada).reduce((t, r) => t + r.kcal, 0)
   const prot = refeicoes.filter((r) => !r.pulada).reduce((t, r) => t + r.proteina, 0)
   const diaRef = useDiaRefeicoes()
+  const projeto = useProjeto()
   const proxima = diaRef.proxima
   const dica = DICAS_CALOR[new Date().getDate() % DICAS_CALOR.length]
 
@@ -44,7 +47,7 @@ export default function Hoje() {
     if (!rotina) return
     if (ativa) return nav('/treino')
     if (aj.modoCuidado) return setChecklist(true)
-    iniciar(rotina, semana)
+    iniciar(rotina, semana, projeto?.deload, !!aj.ladoFraco)
     nav('/treino')
   }
 
@@ -73,7 +76,7 @@ export default function Hoje() {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber/15 text-amber"><Icone nome="fogo" size={26} /></span>
             <div>
               <p className="tnum font-display text-3xl font-bold leading-none">{seq} {seq === 1 ? 'treino' : 'treinos'}</p>
-              <p className="text-sm text-tx2">em sequência · semana {semana} do plano</p>
+              <p className="text-sm text-tx2">em sequência{projeto ? ` · semana ${projeto.semana} de 12 do projeto` : ` · semana ${semana} do plano`}</p>
             </div>
           </div>
         </div>
@@ -99,6 +102,8 @@ export default function Hoje() {
           })}
         </div>
       </Card>
+
+      <CardProjeto />
 
       {/* Treino do dia */}
       <Secao titulo="Treino de hoje">
@@ -207,7 +212,7 @@ export default function Hoje() {
       {checklist && rotina && (
         <ChecklistPreTreino
           onCancelar={() => setChecklist(false)}
-          onOk={() => { setChecklist(false); iniciar(rotina, semana); nav('/treino') }}
+          onOk={() => { setChecklist(false); iniciar(rotina, semana, projeto?.deload, !!aj.ladoFraco); nav('/treino') }}
         />
       )}
       {/* atalho para quem desligou o aviso inicial */}

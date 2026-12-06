@@ -1,7 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Agua, Ajustes, Escolha, Foto, Medida, Refeicao, Rotina, Sessao } from './types'
 import { segundaDaSemana, hojeISO } from './datas'
-import { SUP_B_V1, INF_A_V1, INF_B_V1, PRANCHA, PALLOF, CIRCUITO_CORE } from '../content/plano'
+import { BLOCO } from '../content/projeto'
+import { SUP_B_V1, INF_A_V1, INF_B_V1, PRANCHA, PALLOF, CIRCUITO_CORE, CROSSOVER, BARRA_FIXA, PUNHO } from '../content/plano'
 
 class ForjaDB extends Dexie {
   ajustes!: EntityTable<Ajustes, 'id'>
@@ -80,6 +81,21 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj2.migracoes ?? []), 'core-cardio-v1'] })
     }
+    // Rack: barra fixa no lugar da puxada aberta e crossover depois do supino reto (Superior A, uma vez só)
+    const aj4 = await db.ajustes.get('app')
+    if (aj4 && !(aj4.migracoes ?? []).includes('rack-v1')) {
+      const a = await db.rotinas.get('plano-sup-a')
+      if (a) {
+        let itens = a.itens.map((i) => (i.exId === 'Wide-Grip_Lat_Pulldown' ? { ...BARRA_FIXA, series: i.series } : i))
+        if (!itens.some((i) => i.exId === BARRA_FIXA.exId)) itens.push(BARRA_FIXA)
+        if (!itens.some((i) => i.exId === CROSSOVER.exId)) {
+          const pos = itens.findIndex((i) => i.exId === 'Dumbbell_Bench_Press')
+          itens.splice(pos >= 0 ? pos + 1 : 0, 0, CROSSOVER)
+        }
+        await db.rotinas.put({ ...a, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj4.migracoes ?? []), 'rack-v1'] })
+    }
     // Corrida no sábado: o cardio leve fica só na quarta (uma vez só)
     const aj3 = await db.ajustes.get('app')
     if (aj3 && !(aj3.migracoes ?? []).includes('corrida-v1')) {
@@ -98,6 +114,37 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       if (r && novo && r.itens.map((i) => i.exId).join('|') === v1.join('|')) {
         await db.rotinas.put({ ...r, itens: novo.itens, subtitulo: novo.subtitulo })
       }
+    }
+    // Projeto de 12 semanas: treinos de força revisados (séries fixas) e início do projeto (uma vez só)
+    const aj5 = await db.ajustes.get('app')
+    if (aj5 && !(aj5.migracoes ?? []).includes('bloco12-v1')) {
+      for (const id of ['plano-sup-a', 'plano-sup-b', 'plano-inf-a', 'plano-inf-b'] as const) {
+        const r = await db.rotinas.get(id)
+        if (r) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, progressaoPlano: false, itens: BLOCO[id].itens.map((x) => ({ ...x })) })
+      }
+      await db.ajustes.update('app', {
+        migracoes: [...(aj5.migracoes ?? []), 'bloco12-v1'],
+        projeto: aj5.projeto ?? { inicio: segundaDaSemana(hojeISO()) },
+      })
+    }
+    // Foco braço + abdômen e correção do lado mais fraco (uma vez só)
+    const aj6 = await db.ajustes.get('app')
+    if (aj6 && !(aj6.migracoes ?? []).includes('braco-v1')) {
+      for (const id of ['plano-sup-a', 'plano-sup-b'] as const) {
+        const r = await db.rotinas.get(id)
+        if (r) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, progressaoPlano: false, itens: BLOCO[id].itens.map((x) => ({ ...x })) })
+      }
+      for (const id of ['plano-cardio', 'plano-corrida']) {
+        const r = await db.rotinas.get(id)
+        if (!r) continue
+        let itens = r.itens.filter((i) => i.exId !== 'Dead_Bug')
+        const novoCore = CIRCUITO_CORE.filter((c) => !itens.some((i) => i.exId === c.exId))
+        const ultimoCardio = itens.map((i) => !!i.minutos).lastIndexOf(true)
+        itens.splice(ultimoCardio + 1, 0, ...novoCore)
+        if (id === 'plano-cardio') itens = [...itens, ...PUNHO.filter((p) => !itens.some((i) => i.exId === p.exId))]
+        await db.rotinas.put({ ...r, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj6.migracoes ?? []), 'braco-v1'], ladoFraco: aj6.ladoFraco === undefined ? 'esquerdo' : aj6.ladoFraco })
     }
   })
 }

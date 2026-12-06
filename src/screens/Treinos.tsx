@@ -4,6 +4,7 @@ import { useAjustes } from '../lib/hooks'
 import { useTreino } from '../lib/treino'
 import { db } from '../lib/db'
 import { voltarMeuPlano } from '../lib/planos'
+import { useProjeto } from '../lib/projeto'
 import { semanaDoPlano, DIAS_CURTOS } from '../lib/datas'
 import { seriesDaSemana, FOCO_PLANO } from '../content/plano'
 import { PROGRAMAS, CATEGORIAS, type Programa } from '../content/programas'
@@ -18,6 +19,7 @@ export default function Treinos() {
   const plano = aj.planoAtivo ?? 'meu'
   const programaAtivo = PROGRAMAS.find((p) => p.id === plano)
   const semana = semanaDoPlano(aj.inicioPlano)
+  const projeto = useProjeto()
   const iniciar = useTreino((s) => s.iniciar)
   const ativa = useTreino((s) => s.ativa)
   const nav = useNavigate()
@@ -25,7 +27,7 @@ export default function Treinos() {
 
   const comecar = (r: Rotina) => {
     if (ativa && !confirm('Já existe um treino em andamento. Substituir?')) return
-    iniciar(r, semana)
+    iniciar(r, semana, projeto?.deload, !!aj.ladoFraco)
     nav('/treino')
   }
   const nova = async () => {
@@ -43,7 +45,7 @@ export default function Treinos() {
 
   return (
     <div>
-      <Titulo sub={plano === 'meu' ? `Semana ${semana} · ${semana <= 2 ? '2 séries por exercício' : '3 séries por exercício'}` : `Programa ativo: ${programaAtivo?.nome}`} acao={<BotaoIcone icone="mais" rotulo="Criar rotina" onClick={nova} className="bg-amber text-bg" />}>
+      <Titulo sub={plano !== 'meu' ? `Programa ativo: ${programaAtivo?.nome}` : projeto ? `Projeto: semana ${projeto.semana} de 12 · ${projeto.fase.nome}` : `Semana ${semana}`} acao={<BotaoIcone icone="mais" rotulo="Criar rotina" onClick={nova} className="bg-amber text-bg" />}>
         Treinos
       </Titulo>
 
