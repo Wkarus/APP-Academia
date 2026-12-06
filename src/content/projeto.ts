@@ -15,7 +15,7 @@ export const BLOCO = {
     itens: [
       i('Dumbbell_Bench_Press', 4, 8, 12, 120),
       i('Cable_Crossover', 3, 10, 15, 60, { nota: 'de cima para baixo' }),
-      i('Pullups', 4, 5, 10, 120, { nota: '(com elástico ou só a descida, se precisar)' }),
+      i('Wide-Grip_Lat_Pulldown', 4, 8, 12, 120),
       i('One-Arm_Dumbbell_Row', 3, 8, 12, 90, { unilateral: true }),
       i('Side_Lateral_Raise', 3, 12, 20, 45, { nota: '· bi-set com o face pull' }),
       i('Face_Pull', 3, 15, 20, 60, { nota: '· logo depois da elevação lateral' }),
@@ -99,8 +99,8 @@ export function faseDaSemana(semana: number): Fase {
 export const METAS = [
   { titulo: 'Cintura', meta: '−4 a −8 cm', como: 'Medida 1x por semana, na altura do umbigo' },
   { titulo: 'Peso', meta: '−4 a −7 kg (0,5–0,8% por semana)', como: 'Média semanal; a balança do dia oscila' },
-  { titulo: 'Força', meta: '+20 a +30% nos exercícios grandes', como: 'Supino, remada, barra fixa, agachamento e terra romeno' },
-  { titulo: 'Barra fixa', meta: 'De 0–3 para 6–8 repetições limpas', como: 'Se ainda usa elástico, a meta é largar o elástico' },
+  { titulo: 'Força', meta: '+20 a +30% nos exercícios grandes', como: 'Supino, remada, puxada, agachamento e terra romeno' },
+  { titulo: 'Puxada alta', meta: '+20 a 30% de carga', como: 'Puxada aberta (Superior A) e supinada (Superior B), com técnica limpa' },
   { titulo: 'Corrida', meta: '20–30 min correndo direto', como: 'Fase 5 da corrida a partir da semana 9' },
   { titulo: 'Visual', meta: 'Ombros e costas mais largos, abdômen começando a aparecer', como: 'Fotos nas semanas 4, 8 e 12, mesma luz e horário' },
 ]

@@ -87,7 +87,7 @@ export function seriesDaSemana(item: ItemRotina, rotina: Rotina, semana: number,
 /** O que cada dia do Meu plano trabalha de diferente (mostrado em Treinos) */
 export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
   'plano-sup-a': {
-    foco: 'Peito (supino reto + crossover de cima para baixo), costas (barra fixa e remada), ombro lateral e posterior (elevação lateral + face pull) e braço com foco em antebraço: rosca alternada + francês com um braço, rosca martelo e farmer\'s walk.',
+    foco: 'Peito (supino reto + crossover de cima para baixo), costas (puxada alta e remada), ombro lateral e posterior (elevação lateral + face pull) e braço com foco em antebraço: rosca alternada + francês com um braço, rosca martelo e farmer\'s walk.',
     diferenca: 'Braços trabalhados um de cada vez para corrigir o lado mais fraco (comece por ele; o outro faz as mesmas repetições). Bi-sets deixam o treino em ~65 min.',
   },
   'plano-sup-b': {

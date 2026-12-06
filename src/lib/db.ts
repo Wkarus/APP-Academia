@@ -146,6 +146,15 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj6.migracoes ?? []), 'braco-v1'], ladoFraco: aj6.ladoFraco === undefined ? 'esquerdo' : aj6.ladoFraco })
     }
+    // Academia sem barra fixa: volta a puxada alta no Superior A (uma vez só, mantém as séries)
+    const aj7 = await db.ajustes.get('app')
+    if (aj7 && !(aj7.migracoes ?? []).includes('sem-barra-v1')) {
+      const a = await db.rotinas.get('plano-sup-a')
+      if (a) {
+        await db.rotinas.put({ ...a, itens: a.itens.map((i) => (i.exId === 'Pullups' ? { exId: 'Wide-Grip_Lat_Pulldown', series: i.series, repMin: 8, repMax: 12, descansoSeg: 120 } : i)) })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj7.migracoes ?? []), 'sem-barra-v1'] })
+    }
   })
 }
 
