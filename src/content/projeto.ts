@@ -22,7 +22,8 @@ export const BLOCO = {
       i('Dumbbell_Alternate_Bicep_Curl', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: '· bi-set com o francês' }),
       i('Dumbbell_One-Arm_Triceps_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
       i('Alternate_Hammer_Curl', 3, 10, 12, 60, { unilateral: true }),
-      i('Farmers_Walk', 3, 30, 40, 60, { unidade: 'seg', nota: 'com halteres pesados' }),
+      i('forja_segurar_halteres', 3, 30, 40, 60, { unidade: 'seg', nota: 'halteres pesados' }),
+      i('forja_pendurar', 3, 10, 20, 60, { unidade: 'seg', nota: '(opcional) · pés apoiados no banco' }),
     ],
   },
   'plano-sup-b': {
