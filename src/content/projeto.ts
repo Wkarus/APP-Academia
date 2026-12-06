@@ -11,28 +11,30 @@ const i = (exId: string, series: number, repMin: number, repMax: number, descans
 /** Treinos de força do bloco (séries fixas: 4 nos grandes, 3 nos acessórios) */
 export const BLOCO = {
   'plano-sup-a': {
-    subtitulo: 'Peito, costas em largura, ombro lateral e posterior, braços (~60 min)',
+    subtitulo: 'Peito, costas em largura, ombros e braço + antebraço (~65 min)',
     itens: [
       i('Dumbbell_Bench_Press', 4, 8, 12, 120),
       i('Cable_Crossover', 3, 10, 15, 60, { nota: 'de cima para baixo' }),
       i('Pullups', 4, 5, 10, 120, { nota: '(com elástico ou só a descida, se precisar)' }),
-      i('One-Arm_Dumbbell_Row', 4, 8, 12, 90),
+      i('One-Arm_Dumbbell_Row', 3, 8, 12, 90, { unilateral: true }),
       i('Side_Lateral_Raise', 3, 12, 20, 45, { nota: '· bi-set com o face pull' }),
       i('Face_Pull', 3, 15, 20, 60, { nota: '· logo depois da elevação lateral' }),
-      i('EZ-Bar_Curl', 3, 10, 12, 45, { nota: '· bi-set com o tríceps' }),
-      i('Standing_Dumbbell_Triceps_Extension', 3, 10, 12, 60, { nota: '· logo depois da rosca' }),
-      i('Plank', 3, 30, 45, 45, { unidade: 'seg' }),
+      i('Dumbbell_Alternate_Bicep_Curl', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: '· bi-set com o francês' }),
+      i('Dumbbell_One-Arm_Triceps_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
+      i('Alternate_Hammer_Curl', 3, 10, 12, 60, { unilateral: true }),
+      i('Farmers_Walk', 3, 30, 40, 60, { unidade: 'seg', nota: 'com halteres pesados' }),
     ],
   },
   'plano-sup-b': {
-    subtitulo: 'Peito alto, costas, ombro completo e braços (~55 min)',
+    subtitulo: 'Peito alto, costas, ombro lateral e braço + antebraço (~60 min)',
     itens: [
       i('Incline_Dumbbell_Press', 4, 8, 12, 120),
       i('Seated_Cable_Rows', 4, 8, 12, 90),
-      i('Arnold_Dumbbell_Press', 3, 10, 12, 90),
       i('Underhand_Cable_Pulldowns', 4, 8, 12, 90),
       i('Side_Lateral_Raise', 4, 12, 20, 45),
-      i('EZ-Bar_Skullcrusher', 3, 10, 12, 60),
+      i('Incline_Dumbbell_Curl', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: '· bi-set com o tríceps na polia' }),
+      i('Cable_One_Arm_Tricep_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
+      i('Reverse_Barbell_Curl', 3, 12, 15, 60, { nota: 'antebraço' }),
       i('Pallof_Press', 3, 10, 12, 45, { nota: 'cada lado' }),
     ],
   },

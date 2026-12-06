@@ -4,7 +4,7 @@ import { db } from './db'
 import type { ItemRotina, Rotina, SerieFeita, Sessao } from './types'
 import { seriesDaSemana } from '../content/plano'
 
-export interface ItemAtivo extends ItemRotina { seriesAlvo: number }
+export interface ItemAtivo extends ItemRotina { seriesAlvo: number; extraAplicado?: number }
 
 export interface SessaoAtiva {
   id: string
@@ -21,7 +21,7 @@ export interface SessaoAtiva {
 interface Estado {
   ativa: SessaoAtiva | null
   descanso: { fim: number; total: number } | null
-  iniciar: (rotina: Rotina, semana: number, deload?: boolean) => void
+  iniciar: (rotina: Rotina, semana: number, deload?: boolean, ladoFraco?: boolean) => void
   iniciarLivre: () => void
   setIdx: (i: number) => void
   atualizarSerie: (exId: string, idx: number, p: Partial<SerieFeita>) => void
@@ -48,8 +48,12 @@ export const useTreino = create<Estado>()(
     (set, get) => ({
       ativa: null,
       descanso: null,
-      iniciar: (rotina, semana, deload = false) => {
-        const itens = rotina.itens.map((it) => ({ ...it, seriesAlvo: seriesDaSemana(it, rotina, semana, deload) }))
+      iniciar: (rotina, semana, deload = false, ladoFraco = false) => {
+        const itens = rotina.itens.map((it) => ({
+          ...it,
+          seriesAlvo: seriesDaSemana(it, rotina, semana, deload) + (ladoFraco && !deload ? it.extraLadoFraco ?? 0 : 0),
+          extraAplicado: ladoFraco && !deload ? it.extraLadoFraco ?? 0 : 0,
+        }))
         set({
           ativa: { id: uid(), rotinaId: rotina.id, nome: rotina.nome, tipo: rotina.tipo, inicio: Date.now(), itens, series: seriesIniciais(itens), idx: 0, ultimaAgua: Date.now() },
           descanso: null,
@@ -167,7 +171,8 @@ async function guardarSeriesNaRotina(a: SessaoAtiva) {
   const itens = r.itens.map((i) => {
     const doTreino = a.itens.find((x) => x.exId === i.exId)
     if (!doTreino || i.minutos) return i
-    return { ...i, series: contagem(i.exId) || doTreino.seriesAlvo }
+    // séries extras do lado fraco não contam como séries normais
+    return { ...i, series: Math.max(1, (contagem(i.exId) || doTreino.seriesAlvo) - (doTreino.extraAplicado ?? 0)) }
   })
   await db.rotinas.put({ ...r, itens, progressaoPlano: false })
   return true

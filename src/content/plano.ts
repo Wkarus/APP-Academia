@@ -15,9 +15,15 @@ export const PALLOF: ItemRotina = { exId: 'Pallof_Press', series: 3, repMin: 10,
 
 /** Circuito de core dos dias de cardio (~10 min, descanso curto) */
 export const CIRCUITO_CORE: ItemRotina[] = [
-  { exId: 'Dead_Bug', series: 3, repMin: 8, repMax: 12, descansoSeg: 30, nota: 'cada lado' },
+  { exId: 'Cable_Crunch', series: 3, repMin: 10, repMax: 15, descansoSeg: 45, nota: 'com carga — suba o peso aos poucos' },
   { exId: 'Side_Bridge', series: 3, repMin: 20, repMax: 30, descansoSeg: 30, unidade: 'seg', nota: 'cada lado' },
   { exId: 'Reverse_Crunch', series: 3, repMin: 10, repMax: 15, descansoSeg: 30 },
+]
+
+/** Antebraço no dia de cardio (rápido, carga leve) */
+export const PUNHO: ItemRotina[] = [
+  { exId: 'Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench', series: 2, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
+  { exId: 'Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench', series: 2, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
 ]
 
 /**
@@ -45,7 +51,7 @@ export const PLANO: Rotina[] = [
   },
   {
     id: 'plano-cardio', nome: 'Cardio leve + core', subtitulo: '20-30 min moderado (escolha um aparelho) + 10 min de abdômen', dias: [3], tipo: 'cardio', ordem: 3,
-    itens: [cardio('Bicycling_Stationary', 25), cardio('Elliptical_Trainer', 25), ...CIRCUITO_CORE],
+    itens: [cardio('Bicycling_Stationary', 25), cardio('Elliptical_Trainer', 25), ...CIRCUITO_CORE, ...PUNHO],
   },
   {
     id: 'plano-sup-b', nome: 'Superior B', subtitulo: BLOCO['plano-sup-b'].subtitulo, dias: [4], tipo: 'forca', progressaoPlano: false, ordem: 4,
@@ -81,11 +87,11 @@ export function seriesDaSemana(item: ItemRotina, rotina: Rotina, semana: number,
 /** O que cada dia do Meu plano trabalha de diferente (mostrado em Treinos) */
 export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
   'plano-sup-a': {
-    foco: 'Peito no meio (supino reto) e parte de baixo (crossover de cima para baixo), costas em largura (barra fixa) e espessura (remada unilateral), ombro lateral e posterior (elevação lateral + face pull), bíceps e tríceps em bi-set.',
-    diferenca: 'Dia do "formato em V": costas e ombros. Bi-sets (dois exercícios seguidos, depois descansa) deixam o treino em ~60 min. Fecha com prancha.',
+    foco: 'Peito (supino reto + crossover de cima para baixo), costas (barra fixa e remada), ombro lateral e posterior (elevação lateral + face pull) e braço com foco em antebraço: rosca alternada + francês com um braço, rosca martelo e farmer\'s walk.',
+    diferenca: 'Braços trabalhados um de cada vez para corrigir o lado mais fraco (comece por ele; o outro faz as mesmas repetições). Bi-sets deixam o treino em ~65 min.',
   },
   'plano-sup-b': {
-    foco: 'Parte de cima do peito (supino inclinado), meio das costas (remada sentada na polia), ombro completo (desenvolvimento Arnold), dorsal e bíceps (puxada supinada), lateral do ombro (elevação lateral) e tríceps (testa com barra W).',
+    foco: 'Peito alto (supino inclinado), costas (remada na polia e puxada supinada), ombro lateral (4 séries) e braço: rosca inclinada + tríceps na polia com um braço, rosca inversa (antebraço) e Pallof.',
     diferenca: 'Mesmo estilo pesado do A, em outros ângulos. É o único dia com elevação lateral (ombro mais largo) e peito superior. Fecha com Pallof (abdômen e oblíquos resistindo à rotação).',
   },
   'plano-inf-a': {
@@ -101,7 +107,7 @@ export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
     diferenca: 'Ritmo de conversa sempre. Calor: corra cedo, à noite ou na esteira com ventilador, e leve água. Se a fase pesar, repita a semana — não pule de fase.',
   },
   'plano-cardio': {
-    foco: 'Coração e recuperação: 20-30 min em ritmo de conversa (bicicleta OU elíptico — escolha um). Depois, circuito de core: dead bug, prancha lateral e abdominal reverso.',
+    foco: 'Coração e recuperação: 20-30 min em ritmo de conversa (bicicleta OU elíptico — escolha um). Depois, circuito de core (abdominal na polia com carga, prancha lateral e abdominal reverso) e antebraço (flexão e extensão de punho).',
     diferenca: 'Cardio leve de propósito. O core aqui garante abdômen mesmo se você pular um dia de perna.',
   },
 }

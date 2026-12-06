@@ -310,6 +310,12 @@ function ExercicioAtual(p: {
           <p className="tnum mt-1 text-sm text-tx2">
             {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaCorrida(aj))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
           </p>
+          {item.unilateral && aj.ladoFraco && !cardio && (
+            <p className="mt-1 text-sm text-amber">
+              Um lado por vez: comece pelo {aj.ladoFraco}; o outro faz as mesmas repetições.
+              {(item.extraAplicado ?? 0) > 0 && ` A última série é só do ${aj.ladoFraco}.`}
+            </p>
+          )}
           <div className="mt-2 flex gap-2">
             <Botao variante="secundario" className="min-h-11 flex-1 px-3 text-sm" icone="livro" onClick={p.onComoFazer}>Como fazer</Botao>
             <BotaoIcone icone="trocar" rotulo="Trocar exercício" onClick={p.onTrocar} className="h-11 w-11" />
@@ -340,7 +346,12 @@ function ExercicioAtual(p: {
               key={s.idx}
               className={cx('grid grid-cols-[2.25rem_1fr_4.5rem_4.5rem_3.25rem] items-center gap-2 rounded-2xl px-1 py-1.5 transition-colors duration-200', s.feita && 'bg-ok/10')}
             >
-              <span className="tnum text-center font-display text-xl font-bold">{s.recorde ? <span className="text-amber" title="Recorde pessoal">★</span> : s.idx + 1}</span>
+              <span className="tnum text-center font-display text-xl font-bold">
+                {s.recorde ? <span className="text-amber" title="Recorde pessoal">★</span>
+                  : aj.ladoFraco && (item.extraAplicado ?? 0) > 0 && s.idx >= item.seriesAlvo - (item.extraAplicado ?? 0)
+                    ? <span className="text-amber" title={`Só o lado ${aj.ladoFraco}`}>{aj.ladoFraco === 'esquerdo' ? 'E' : 'D'}</span>
+                    : s.idx + 1}
+              </span>
               <span className="tnum truncate text-sm text-tx2">{ant ? (cardio ? `${ant.reps} min` : `${fmt(ant.kg)} kg × ${ant.reps}`) : '—'}</span>
               {cardio || item.unidade === 'seg' ? (
                 <span className="text-center text-tx2">—</span>

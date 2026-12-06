@@ -2,7 +2,7 @@ import Dexie, { type EntityTable } from 'dexie'
 import type { Agua, Ajustes, Escolha, Foto, Medida, Refeicao, Rotina, Sessao } from './types'
 import { segundaDaSemana, hojeISO } from './datas'
 import { BLOCO } from '../content/projeto'
-import { SUP_B_V1, INF_A_V1, INF_B_V1, PRANCHA, PALLOF, CIRCUITO_CORE, CROSSOVER, BARRA_FIXA } from '../content/plano'
+import { SUP_B_V1, INF_A_V1, INF_B_V1, PRANCHA, PALLOF, CIRCUITO_CORE, CROSSOVER, BARRA_FIXA, PUNHO } from '../content/plano'
 
 class ForjaDB extends Dexie {
   ajustes!: EntityTable<Ajustes, 'id'>
@@ -126,6 +126,25 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
         migracoes: [...(aj5.migracoes ?? []), 'bloco12-v1'],
         projeto: aj5.projeto ?? { inicio: segundaDaSemana(hojeISO()) },
       })
+    }
+    // Foco braço + abdômen e correção do lado mais fraco (uma vez só)
+    const aj6 = await db.ajustes.get('app')
+    if (aj6 && !(aj6.migracoes ?? []).includes('braco-v1')) {
+      for (const id of ['plano-sup-a', 'plano-sup-b'] as const) {
+        const r = await db.rotinas.get(id)
+        if (r) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, progressaoPlano: false, itens: BLOCO[id].itens.map((x) => ({ ...x })) })
+      }
+      for (const id of ['plano-cardio', 'plano-corrida']) {
+        const r = await db.rotinas.get(id)
+        if (!r) continue
+        let itens = r.itens.filter((i) => i.exId !== 'Dead_Bug')
+        const novoCore = CIRCUITO_CORE.filter((c) => !itens.some((i) => i.exId === c.exId))
+        const ultimoCardio = itens.map((i) => !!i.minutos).lastIndexOf(true)
+        itens.splice(ultimoCardio + 1, 0, ...novoCore)
+        if (id === 'plano-cardio') itens = [...itens, ...PUNHO.filter((p) => !itens.some((i) => i.exId === p.exId))]
+        await db.rotinas.put({ ...r, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj6.migracoes ?? []), 'braco-v1'], ladoFraco: aj6.ladoFraco === undefined ? 'esquerdo' : aj6.ladoFraco })
     }
   })
 }

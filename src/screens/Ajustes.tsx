@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAjustes, salvarAjustes, useOnline } from '../lib/hooks'
 import { carregarExercicios, urlPublica } from '../lib/exercicios'
 import { semanaDoPlano, segundaDaSemana, hojeISO } from '../lib/datas'
-import { Card, Interruptor, BotaoIcone, Botao, Secao, Barra, Aviso } from '../components/ui'
+import { Card, Interruptor, BotaoIcone, Botao, Secao, Barra, Aviso, Chip } from '../components/ui'
 import { Icone } from '../components/Icone'
 
 export default function Ajustes() {
@@ -74,6 +74,17 @@ export default function Ajustes() {
           <Interruptor ligado={aj.menosMovimento} onChange={(v) => salvarAjustes({ menosMovimento: v })} rotulo="Menos movimento" descricao="Animações paradas (toque para tocar), sem confete" />
           <Interruptor ligado={aj.vibrar} onChange={(v) => salvarAjustes({ vibrar: v })} rotulo="Vibrar ao marcar série" descricao="No iPhone a vibração não é suportada pelo navegador" />
           <Interruptor ligado={aj.telaLigada} onChange={(v) => salvarAjustes({ telaLigada: v })} rotulo="Tela sempre ligada no treino" descricao="Usa a Wake Lock API quando disponível" />
+        </Card>
+      </Secao>
+
+      <Secao titulo="Lado mais fraco">
+        <Card className="space-y-2">
+          <p className="text-sm text-tx2">Nos exercícios de um braço/perna por vez, o app manda começar por esse lado e dá 1 série extra só para ele em algumas roscas e tríceps.</p>
+          <div className="flex flex-wrap gap-2">
+            {([['esquerdo', 'Esquerdo'], ['direito', 'Direito'], [null, 'Nenhum']] as const).map(([v, n]) => (
+              <Chip key={n} ativo={(aj.ladoFraco ?? null) === v} onClick={() => salvarAjustes({ ladoFraco: v })}>{n}</Chip>
+            ))}
+          </div>
         </Card>
       </Secao>
 

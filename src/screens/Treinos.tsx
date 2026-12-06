@@ -27,7 +27,7 @@ export default function Treinos() {
 
   const comecar = (r: Rotina) => {
     if (ativa && !confirm('Já existe um treino em andamento. Substituir?')) return
-    iniciar(r, semana, projeto?.deload)
+    iniciar(r, semana, projeto?.deload, !!aj.ladoFraco)
     nav('/treino')
   }
   const nova = async () => {

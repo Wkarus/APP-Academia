@@ -436,5 +436,64 @@
       "Encolher os ombros"
     ],
     "r": "Solte o ar ao subir, inspire ao descer."
+  },
+  "Farmers_Walk": {
+    "n": "Farmer's walk (caminhada do fazendeiro)",
+    "s": [
+      "Pegue um halter pesado em cada mão (ou anilhas), braços estendidos ao lado do corpo.",
+      "Fique bem reto: peito aberto, ombros para trás e abdômen firme.",
+      "Caminhe com passos curtos e firmes pelo tempo combinado, sem deixar os halteres balançarem.",
+      "Apoie os pesos no chão com cuidado, agachando com a coluna reta."
+    ],
+    "e": [
+      "Curvar as costas ou inclinar para um lado",
+      "Ombros caindo para a frente",
+      "Passos longos e apressados",
+      "Soltar os pesos de qualquer jeito no final"
+    ],
+    "r": "Respire curto e constante, sem prender o ar."
+  },
+  "Cable_One_Arm_Tricep_Extension": {
+    "n": "Tríceps na polia com um braço",
+    "s": [
+      "Na polia alta, segure o puxador com uma mão, cotovelo colado ao corpo.",
+      "Empurre para baixo até estender totalmente o cotovelo.",
+      "Segure 1 s embaixo e volte devagar até o antebraço passar um pouco da paralela.",
+      "Faça todas as repetições de um lado e troque — comece pelo braço mais fraco."
+    ],
+    "e": [
+      "Cotovelo saindo do lugar",
+      "Girar o tronco para ajudar",
+      "Subir rápido demais"
+    ],
+    "r": "Solte o ar ao empurrar, inspire ao voltar."
+  },
+  "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench": {
+    "n": "Flexão de punho com halter",
+    "s": [
+      "Ajoelhe ao lado do banco e apoie o antebraço nele, palma da mão para cima, punho para fora da borda.",
+      "Deixe o halter descer, abrindo levemente os dedos.",
+      "Feche a mão e suba o punho o máximo que der.",
+      "Desça devagar. Faça os dois lados."
+    ],
+    "e": [
+      "Levantar o antebraço do banco",
+      "Carga pesada com movimento curto"
+    ],
+    "r": "Respiração natural."
+  },
+  "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench": {
+    "n": "Extensão de punho com halter",
+    "s": [
+      "Apoie o antebraço no banco com a palma da mão para baixo, punho para fora da borda.",
+      "Deixe o halter descer devagar.",
+      "Suba o dorso da mão o máximo que der.",
+      "Desça devagar. Use carga leve. Faça os dois lados."
+    ],
+    "e": [
+      "Carga pesada demais (esse lado é mais fraco)",
+      "Mexer o cotovelo"
+    ],
+    "r": "Respiração natural."
   }
 }

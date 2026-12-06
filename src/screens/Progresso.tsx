@@ -58,19 +58,26 @@ function Corpo() {
   const medidas = useLiveQuery(() => db.medidas.orderBy('data').toArray(), [])
   const [peso, setPeso] = useState('')
   const [cintura, setCintura] = useState('')
+  const [bracoE, setBracoE] = useState('')
+  const [bracoD, setBracoD] = useState('')
+  const [salvo, setSalvo] = useState(false)
+  const num = (s: string) => Number(s.replace(',', '.')) || undefined
   const salvar = async () => {
-    const p = Number(peso.replace(',', '.')) || undefined
-    const c = Number(cintura.replace(',', '.')) || undefined
-    if (!p && !c) return
+    const campos = { peso: num(peso), cintura: num(cintura), bracoE: num(bracoE), bracoD: num(bracoD) }
+    const preenchidos = Object.fromEntries(Object.entries(campos).filter(([, v]) => v))
+    if (!Object.keys(preenchidos).length) return
     const data = hojeISO()
     const ex = await db.medidas.where('data').equals(data).first()
-    if (ex) await db.medidas.update(ex.id!, { ...(p ? { peso: p } : {}), ...(c ? { cintura: c } : {}) })
-    else await db.medidas.add({ data, peso: p, cintura: c })
-    setPeso(''); setCintura('')
+    if (ex) await db.medidas.update(ex.id!, preenchidos)
+    else await db.medidas.add({ data, ...preenchidos })
+    setPeso(''); setCintura(''); setBracoE(''); setBracoD('')
+    setSalvo(true); setTimeout(() => setSalvo(false), 2500)
   }
   if (!medidas) return <Esqueleto className="h-64" />
   const dp = medidas.filter((m) => m.peso).map((m) => ({ rotulo: dataCurta(m.data), peso: m.peso! }))
   const dc = medidas.filter((m) => m.cintura).map((m) => ({ rotulo: dataCurta(m.data), cintura: m.cintura! }))
+  const db_ = medidas.filter((m) => m.bracoE && m.bracoD).map((m) => ({ rotulo: dataCurta(m.data), diferenca: Math.round((m.bracoD! - m.bracoE!) * 10) / 10 }))
+  const ultBraco = [...medidas].reverse().find((m) => m.bracoE && m.bracoD)
   const ult = (k: 'peso' | 'cintura') => [...medidas].reverse().find((m) => m[k])?.[k]
   const pri = (k: 'peso' | 'cintura') => medidas.find((m) => m[k])?.[k]
   const delta = (k: 'peso' | 'cintura') => { const a = ult(k), b = pri(k); return a && b ? a - b : null }
@@ -85,7 +92,12 @@ function Corpo() {
           <label className="flex items-center rounded-2xl bg-s2 pr-3"><input inputMode="decimal" placeholder="Cintura" aria-label="Cintura em cm" value={cintura} onChange={(e) => setCintura(e.target.value)} className="tnum min-h-12 w-full bg-transparent px-3" /><span className="text-tx2">cm</span></label>
           <Botao onClick={salvar}>Salvar</Botao>
         </div>
-        <p className="mt-2 text-xs text-tx2">Dica: pese-se pela manhã, em jejum, depois do banheiro. Olhe a tendência, não o dia.</p>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <label className="flex items-center rounded-2xl bg-s2 pr-3"><input inputMode="decimal" placeholder="Braço esq." aria-label="Braço esquerdo em cm" value={bracoE} onChange={(e) => setBracoE(e.target.value)} className="tnum min-h-12 w-full bg-transparent px-3" /><span className="text-tx2">cm</span></label>
+          <label className="flex items-center rounded-2xl bg-s2 pr-3"><input inputMode="decimal" placeholder="Braço dir." aria-label="Braço direito em cm" value={bracoD} onChange={(e) => setBracoD(e.target.value)} className="tnum min-h-12 w-full bg-transparent px-3" /><span className="text-tx2">cm</span></label>
+        </div>
+        {salvo && <p className="mt-2 text-sm text-ok" role="status">✓ Salvo</p>}
+        <p className="mt-2 text-xs text-tx2">Peso: pela manhã, em jejum. Braços: na parte mais grossa do bíceps, contraído, sempre no mesmo lugar (a cada 2-4 semanas).</p>
       </Card>
       <Card>
         <div className="mb-2 flex items-baseline justify-between"><h3 className="font-display text-xl font-bold">Peso</h3><span className="tnum text-tx2">{fmt(ult('peso'))} kg {delta('peso') != null && <span className={delta('peso')! <= 0 ? 'text-ok' : 'text-tx2'}>({delta('peso')! > 0 ? '+' : ''}{fmt(delta('peso'))})</span>}</span></div>
@@ -94,6 +106,14 @@ function Corpo() {
       <Card>
         <div className="mb-2 flex items-baseline justify-between"><h3 className="font-display text-xl font-bold">Cintura</h3><span className="tnum text-tx2">{fmt(ult('cintura'))} cm {delta('cintura') != null && <span className={delta('cintura')! <= 0 ? 'text-ok' : 'text-tx2'}>({delta('cintura')! > 0 ? '+' : ''}{fmt(delta('cintura'))})</span>}</span></div>
         <Grafico dados={dc} chave="cintura" unidade="cm" cor="#7CC4FF" />
+      </Card>
+      <Card>
+        <div className="mb-2 flex items-baseline justify-between">
+          <h3 className="font-display text-xl font-bold">Diferença dos braços</h3>
+          {ultBraco && <span className="tnum text-tx2">E {fmt(ultBraco.bracoE)} · D {fmt(ultBraco.bracoD)} cm</span>}
+        </div>
+        <p className="mb-2 text-xs text-tx2">Direito menos esquerdo. A meta é a linha descer em direção a 0.</p>
+        <Grafico dados={db_} chave="diferenca" unidade="cm" cor="#3DDC84" />
       </Card>
     </div>
   )

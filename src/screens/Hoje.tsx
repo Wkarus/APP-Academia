@@ -47,7 +47,7 @@ export default function Hoje() {
     if (!rotina) return
     if (ativa) return nav('/treino')
     if (aj.modoCuidado) return setChecklist(true)
-    iniciar(rotina, semana, projeto?.deload)
+    iniciar(rotina, semana, projeto?.deload, !!aj.ladoFraco)
     nav('/treino')
   }
 
@@ -212,7 +212,7 @@ export default function Hoje() {
       {checklist && rotina && (
         <ChecklistPreTreino
           onCancelar={() => setChecklist(false)}
-          onOk={() => { setChecklist(false); iniciar(rotina, semana, projeto?.deload); nav('/treino') }}
+          onOk={() => { setChecklist(false); iniciar(rotina, semana, projeto?.deload, !!aj.ladoFraco); nav('/treino') }}
         />
       )}
       {/* atalho para quem desligou o aviso inicial */}
