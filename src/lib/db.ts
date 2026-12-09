@@ -166,6 +166,16 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj8.migracoes ?? []), 'pegada-v1'] })
     }
+    // Abdômen de volta nos dias de perna (uma vez só; se remover depois, não volta)
+    const aj9 = await db.ajustes.get('app')
+    if (aj9 && !(aj9.migracoes ?? []).includes('abs-pernas-v1')) {
+      for (const id of ['plano-inf-a', 'plano-inf-b'] as const) {
+        const r = await db.rotinas.get(id)
+        const abs = BLOCO[id].itens[BLOCO[id].itens.length - 1]
+        if (r && !r.itens.some((x) => x.exId === abs.exId)) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, itens: [...r.itens, { ...abs }] })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj9.migracoes ?? []), 'abs-pernas-v1'] })
+    }
   })
 }
 

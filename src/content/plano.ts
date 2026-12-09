@@ -96,11 +96,11 @@ export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
   },
   'plano-inf-a': {
     foco: 'Quadríceps (agachamento goblet, afundo), posteriores (stiff) e panturrilha. Só 4 exercícios, ~30 min.',
-    diferenca: 'Foco na frente da coxa. Curto de propósito para não pular: melhor 30 min feitos que 60 min planejados.',
+    diferenca: 'Foco na frente da coxa. Curto de propósito para não pular. Fecha com elevação de joelhos no espaldar (abdômen inferior).',
   },
   'plano-inf-b': {
     foco: 'Posteriores e glúteos (terra romeno, ponte), uma perna de cada vez (búlgaro) e panturrilha sentada. Só 4 exercícios, ~30 min.',
-    diferenca: 'Foco na parte de trás da coxa e glúteos. O abdômen saiu daqui e foi para os dias de superior e de cardio.',
+    diferenca: 'Foco na parte de trás da coxa e glúteos. Fecha com abdominal crunch (com anilha quando ficar fácil).',
   },
   'plano-corrida': {
     foco: 'Corrida progressiva: começa alternando trote e caminhada e, a cada 2 semanas, o trote aumenta. Na semana 9 você corre 20-30 min direto. Depois, o mesmo circuito de core.',
