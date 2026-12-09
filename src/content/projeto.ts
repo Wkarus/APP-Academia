@@ -40,21 +40,23 @@ export const BLOCO = {
     ],
   },
   'plano-inf-a': {
-    subtitulo: 'Curto (~35 min): frente da coxa, posteriores e panturrilha',
+    subtitulo: 'Curto (~40 min): frente da coxa, posteriores, panturrilha e abdômen',
     itens: [
       i('Goblet_Squat', 4, 8, 12, 120),
       i('Stiff-Legged_Dumbbell_Deadlift', 4, 8, 12, 120),
       i('Dumbbell_Lunges', 3, 10, 12, 90, { nota: 'cada perna' }),
       i('Standing_Dumbbell_Calf_Raise', 4, 10, 15, 45),
+      i('forja_espaldar_elevacao_joelhos', 3, 10, 15, 45, { nota: 'abdômen inferior' }),
     ],
   },
   'plano-inf-b': {
-    subtitulo: 'Curto (~35 min): posteriores, glúteos e uma perna de cada vez',
+    subtitulo: 'Curto (~40 min): posteriores, glúteos, uma perna de cada vez e abdômen',
     itens: [
       i('Romanian_Deadlift', 4, 8, 12, 120),
       i('Split_Squat_with_Dumbbells', 3, 8, 12, 90, { nota: 'cada perna' }),
       i('Butt_Lift_Bridge', 3, 10, 15, 60),
       i('Dumbbell_Seated_One-Leg_Calf_Raise', 4, 10, 15, 45, { nota: 'cada perna' }),
+      i('Crunches', 3, 12, 15, 45, { nota: 'com anilha no peito quando ficar fácil' }),
     ],
   },
 } as const
