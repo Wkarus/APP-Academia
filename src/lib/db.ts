@@ -182,7 +182,7 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
     if (aj10 && !(aj10.migracoes ?? []).includes('abs-sup-a-v1')) {
       const r = await db.rotinas.get('plano-sup-a')
       if (r) {
-        const novos = BLOCO['plano-sup-a'].itens.filter((x) => ['Flat_Bench_Lying_Leg_Raise', 'Standing_Cable_Wood_Chop'].includes(x.exId) && !r.itens.some((y) => y.exId === x.exId))
+        const novos = BLOCO['plano-sup-a'].itens.filter((x) => ['Flat_Bench_Lying_Leg_Raise', 'Side_Bridge'].includes(x.exId) && !r.itens.some((y) => y.exId === x.exId))
         if (novos.length) {
           const idx = r.itens.findIndex((x) => x.exId === 'forja_pendurar')
           const itens = idx >= 0 ? [...r.itens.slice(0, idx), ...novos.map((x) => ({ ...x })), ...r.itens.slice(idx)] : [...r.itens, ...novos.map((x) => ({ ...x }))]
