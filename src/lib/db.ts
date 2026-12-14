@@ -176,6 +176,21 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj9.migracoes ?? []), 'abs-pernas-v1'] })
     }
+
+    // Abdômen inferior + oblíquos no Superior A (uma vez só; antes do "pendurar" opcional)
+    const aj10 = await db.ajustes.get('app')
+    if (aj10 && !(aj10.migracoes ?? []).includes('abs-sup-a-v1')) {
+      const r = await db.rotinas.get('plano-sup-a')
+      if (r) {
+        const novos = BLOCO['plano-sup-a'].itens.filter((x) => ['Flat_Bench_Lying_Leg_Raise', 'Side_Bridge'].includes(x.exId) && !r.itens.some((y) => y.exId === x.exId))
+        if (novos.length) {
+          const idx = r.itens.findIndex((x) => x.exId === 'forja_pendurar')
+          const itens = idx >= 0 ? [...r.itens.slice(0, idx), ...novos.map((x) => ({ ...x })), ...r.itens.slice(idx)] : [...r.itens, ...novos.map((x) => ({ ...x }))]
+          await db.rotinas.put({ ...r, subtitulo: BLOCO['plano-sup-a'].subtitulo, itens })
+        }
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj10.migracoes ?? []), 'abs-sup-a-v1'] })
+    }
   })
 }
 
