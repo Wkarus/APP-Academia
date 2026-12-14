@@ -11,7 +11,7 @@ const i = (exId: string, series: number, repMin: number, repMax: number, descans
 /** Treinos de força do bloco (séries fixas: 4 nos grandes, 3 nos acessórios) */
 export const BLOCO = {
   'plano-sup-a': {
-    subtitulo: 'Peito, costas em largura, ombros e braço + antebraço (~65 min)',
+    subtitulo: 'Peito, costas em largura, ombros, braço + antebraço e abdômen inferior/oblíquos (~70 min)',
     itens: [
       i('Dumbbell_Bench_Press', 4, 8, 12, 120),
       i('Cable_Crossover', 3, 10, 15, 60, { nota: 'de cima para baixo' }),
@@ -23,6 +23,8 @@ export const BLOCO = {
       i('Dumbbell_One-Arm_Triceps_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
       i('Alternate_Hammer_Curl', 3, 10, 12, 60, { unilateral: true }),
       i('forja_segurar_halteres', 3, 30, 40, 60, { unidade: 'seg', nota: 'halteres pesados' }),
+      i('Flat_Bench_Lying_Leg_Raise', 3, 10, 15, 30, { nota: 'abdômen inferior · bi-set com o lenhador' }),
+      i('Standing_Cable_Wood_Chop', 3, 10, 12, 60, { unilateral: true, nota: 'oblíquos · de cada lado' }),
       i('forja_pendurar', 3, 10, 20, 60, { unidade: 'seg', nota: '(opcional) · pés apoiados no banco' }),
     ],
   },
