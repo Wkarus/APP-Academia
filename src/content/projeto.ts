@@ -63,7 +63,11 @@ export const BLOCO = {
   },
 } as const
 
-export const SEMANAS_PROJETO = 12
+export type DuracaoProjeto = 8 | 12
+
+/** Modo acelerado: 8 semanas, déficit maior, proteína mais alta e meta de passos */
+export const ACELERADO = { semanas: 8 as const, kcal: 2000, proteina: 180, passos: '8–10 mil' }
+export const PADRAO = { semanas: 12 as const, kcal: 2300, proteina: 165 }
 
 export interface Fase {
   nome: string
@@ -73,7 +77,7 @@ export interface Fase {
   deload?: boolean
 }
 
-export const FASES: Fase[] = [
+const FASES_12: Fase[] = [
   {
     nome: 'Base', semanas: [1, 5],
     resumo: 'Subir as cargas toda semana com técnica limpa.',
@@ -96,12 +100,38 @@ export const FASES: Fase[] = [
   },
 ]
 
-export function faseDaSemana(semana: number): Fase {
-  return FASES.find((f) => semana >= f.semanas[0] && semana <= f.semanas[1]) ?? FASES[FASES.length - 1]
+const FASES_8: Fase[] = [
+  {
+    nome: 'Base', semanas: [1, 4],
+    resumo: 'Subir as cargas toda semana mesmo comendo menos: é o que segura o músculo.',
+    treino: 'Termine cada série com 1–2 repetições sobrando. Bateu o topo das repetições em todas as séries? Suba a carga.',
+  },
+  {
+    nome: 'Semana leve', semanas: [5, 5], deload: true,
+    resumo: 'Com a dieta apertada, recuperar é obrigatório. Mantenha a dieta e os passos.',
+    treino: 'Metade das séries, mesma carga. Saia do treino sentindo que dava para mais.',
+  },
+  {
+    nome: 'Intensificação', semanas: [6, 7],
+    resumo: 'Esforço máximo por série: é a reta final.',
+    treino: 'Na última série de cada exercício, vá até sobrar só 1 repetição (com técnica). Nas outras, 2 sobrando.',
+  },
+  {
+    nome: 'Fechamento', semanas: [8, 8],
+    resumo: 'Fotos, medidas e testes de carga para comparar com o começo.',
+    treino: 'Séries normais. No fim da semana, tire as fotos e registre peso e cintura.',
+  },
+]
+
+export const fasesDo = (total: DuracaoProjeto) => (total === 8 ? FASES_8 : FASES_12)
+
+export function faseDaSemana(semana: number, total: DuracaoProjeto = 12): Fase {
+  const fases = fasesDo(total)
+  return fases.find((f) => semana >= f.semanas[0] && semana <= f.semanas[1]) ?? fases[fases.length - 1]
 }
 
 /** Metas realistas para 12 semanas (com dieta em déficit e constância de ~80%) */
-export const METAS = [
+const METAS_12 = [
   { titulo: 'Cintura', meta: '−4 a −8 cm', como: 'Medida 1x por semana, na altura do umbigo' },
   { titulo: 'Peso', meta: '−4 a −7 kg (0,5–0,8% por semana)', como: 'Média semanal; a balança do dia oscila' },
   { titulo: 'Força', meta: '+20 a +30% nos exercícios grandes', como: 'Supino, remada, puxada, agachamento e terra romeno' },
@@ -110,4 +140,14 @@ export const METAS = [
   { titulo: 'Visual', meta: 'Ombros e costas mais largos, abdômen começando a aparecer', como: 'Fotos nas semanas 4, 8 e 12, mesma luz e horário' },
 ]
 
-export const CHECKPOINTS = [4, 8, 12]
+/** Metas realistas para 8 semanas no modo acelerado (~1% do peso por semana, no máximo) */
+const METAS_8 = [
+  { titulo: 'Cintura', meta: '−6 a −9 cm', como: 'Medida 1x por semana, na altura do umbigo' },
+  { titulo: 'Peso', meta: '−5 a −7 kg (0,7–0,9 kg por semana)', como: 'Média semanal; a balança do dia oscila' },
+  { titulo: 'Força', meta: 'Manter ou subir as cargas', como: 'Se a força cair 2 semanas seguidas, suba 150 kcal' },
+  { titulo: 'Passos', meta: '8–10 mil por dia', como: 'Fora do treino: caminhar é o gasto extra mais fácil' },
+  { titulo: 'Visual', meta: 'Parte de cima do abdômen aparecendo, cintura bem menor', como: 'Fotos nas semanas 2, 4, 6 e 8, mesma luz e horário' },
+]
+
+export const metasDo = (total: DuracaoProjeto) => (total === 8 ? METAS_8 : METAS_12)
+export const checkpointsDo = (total: DuracaoProjeto) => (total === 8 ? [2, 4, 6, 8] : [4, 8, 12])

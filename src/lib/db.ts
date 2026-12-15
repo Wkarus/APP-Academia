@@ -203,6 +203,17 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj11.migracoes ?? []), 'banco-inf-a-v1'] })
     }
+
+    // Modo acelerado de 8 semanas (pedido do usuário): mantém o início, troca a duração e as metas
+    const aj12 = await db.ajustes.get('app')
+    if (aj12 && !(aj12.migracoes ?? []).includes('acelerado-v1')) {
+      await db.ajustes.update('app', {
+        projeto: { inicio: aj12.projeto?.inicio ?? segundaDaSemana(hojeISO()), semanas: 8 },
+        metaKcal: 2000,
+        metaProteina: 180,
+        migracoes: [...(aj12.migracoes ?? []), 'acelerado-v1'],
+      })
+    }
   })
 }
 

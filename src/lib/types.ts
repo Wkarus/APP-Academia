@@ -139,7 +139,7 @@ export interface Ajustes {
   /** migrações de conteúdo já aplicadas (para não repetir) */
   migracoes?: string[]
   /** Projeto de 12 semanas (segunda-feira da semana 1) */
-  projeto?: { inicio: string }
+  projeto?: { inicio: string; semanas?: 8 | 12 }
   /** lado mais fraco para corrigir assimetria */
   ladoFraco?: 'esquerdo' | 'direito' | null
 }
