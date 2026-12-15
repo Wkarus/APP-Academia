@@ -48,7 +48,7 @@ export const BLOCO = {
       i('Stiff-Legged_Dumbbell_Deadlift', 4, 8, 12, 120),
       i('Dumbbell_Lunges', 3, 10, 12, 90, { nota: 'cada perna' }),
       i('Standing_Dumbbell_Calf_Raise', 4, 10, 15, 45),
-      i('forja_espaldar_elevacao_joelhos', 3, 10, 15, 45, { nota: 'abdômen inferior' }),
+      i('Flat_Bench_Lying_Leg_Raise', 3, 10, 15, 45, { nota: 'abdômen inferior · 15 fácil? pernas esticadas → halter entre os pés' }),
     ],
   },
   'plano-inf-b': {

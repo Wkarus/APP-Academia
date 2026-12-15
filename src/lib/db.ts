@@ -191,6 +191,18 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj10.migracoes ?? []), 'abs-sup-a-v1'] })
     }
+
+    // Inferior A: elevação de pernas no banco no lugar da elevação no espaldar (pegada ainda fraca)
+    const aj11 = await db.ajustes.get('app')
+    if (aj11 && !(aj11.migracoes ?? []).includes('banco-inf-a-v1')) {
+      const r = await db.rotinas.get('plano-inf-a')
+      const novo = BLOCO['plano-inf-a'].itens.find((x) => x.exId === 'Flat_Bench_Lying_Leg_Raise')
+      if (r && novo && r.itens.some((x) => x.exId === 'forja_espaldar_elevacao_joelhos')) {
+        const itens = r.itens.map((x) => (x.exId === 'forja_espaldar_elevacao_joelhos' ? { ...novo, series: x.series } : x))
+        await db.rotinas.put({ ...r, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj11.migracoes ?? []), 'banco-inf-a-v1'] })
+    }
   })
 }
 
