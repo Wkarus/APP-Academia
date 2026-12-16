@@ -214,6 +214,23 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
         migracoes: [...(aj12.migracoes ?? []), 'acelerado-v1'],
       })
     }
+
+    // Revisão do plano: tríceps testa no Superior B e sem "pendurar" no Superior A
+    const aj13 = await db.ajustes.get('app')
+    if (aj13 && !(aj13.migracoes ?? []).includes('triceps-v1')) {
+      const a = await db.rotinas.get('plano-sup-a')
+      if (a && a.itens.some((x) => x.exId === 'forja_pendurar')) {
+        await db.rotinas.put({ ...a, itens: a.itens.filter((x) => x.exId !== 'forja_pendurar') })
+      }
+      const b = await db.rotinas.get('plano-sup-b')
+      const testa = BLOCO['plano-sup-b'].itens.find((x) => x.exId === 'EZ-Bar_Skullcrusher')
+      if (b && testa && !b.itens.some((x) => x.exId === 'EZ-Bar_Skullcrusher')) {
+        const idx = b.itens.findIndex((x) => x.exId === 'Incline_Dumbbell_Curl')
+        const itens = idx >= 0 ? [...b.itens.slice(0, idx), { ...testa }, ...b.itens.slice(idx)] : [...b.itens, { ...testa }]
+        await db.rotinas.put({ ...b, subtitulo: BLOCO['plano-sup-b'].subtitulo, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj13.migracoes ?? []), 'triceps-v1'] })
+    }
   })
 }
 

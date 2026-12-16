@@ -25,16 +25,16 @@ export const BLOCO = {
       i('forja_segurar_halteres', 3, 30, 40, 60, { unidade: 'seg', nota: 'halteres pesados' }),
       i('Flat_Bench_Lying_Leg_Raise', 3, 10, 15, 30, { nota: 'abdômen inferior · bi-set com a prancha lateral' }),
       i('Side_Bridge', 3, 20, 30, 60, { unidade: 'seg', unilateral: true, nota: 'oblíquos · de cada lado' }),
-      i('forja_pendurar', 3, 10, 20, 60, { unidade: 'seg', nota: '(opcional) · pés apoiados no banco' }),
     ],
   },
   'plano-sup-b': {
-    subtitulo: 'Peito alto, costas, ombro lateral e braço + antebraço (~60 min)',
+    subtitulo: 'Peito alto, costas, ombro lateral e braço (tríceps reforçado) + antebraço (~65 min)',
     itens: [
       i('Incline_Dumbbell_Press', 4, 8, 12, 120),
       i('Seated_Cable_Rows', 4, 8, 12, 90),
       i('Underhand_Cable_Pulldowns', 4, 8, 12, 90),
       i('Side_Lateral_Raise', 4, 12, 20, 45),
+      i('EZ-Bar_Skullcrusher', 3, 10, 12, 90, { nota: 'cotovelos fixos apontando para o teto' }),
       i('Incline_Dumbbell_Curl', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: '· bi-set com o tríceps na polia' }),
       i('Cable_One_Arm_Tricep_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
       i('Reverse_Barbell_Curl', 3, 12, 15, 60, { nota: 'antebraço' }),
