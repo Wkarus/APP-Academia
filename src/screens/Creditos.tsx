@@ -46,7 +46,7 @@ const AVALIADAS = [
   },
   {
     nome: 'wger (wger.de)',
-    decisao: 'Avaliada. Dados e mídia sob licenças Creative Commons por item (CC-BY-SA 3/4, CC-BY 4, CC0), com atribuição por autor. Cobertura de mídia menor (~400 imagens, ~80 vídeos pesados). Fica como opção futura via media-overrides.',
+    decisao: 'Avaliada. Dados e mídia sob licenças Creative Commons por item (CC-BY-SA 3/4, CC-BY 4, CC0), com atribuição por autor. Cobertura de mídia menor (~400 imagens, ~80 vídeos pesados). Usada pontualmente via media-overrides quando a imagem da free-exercise-db mostra a técnica errada: Rosca no banco inclinado — ilustração de gustavo5 (wger.de, exercício 204), CC-BY-SA 4.0, adaptada em quadros de início/fim; a versão adaptada segue a mesma licença.',
   },
 ]
 

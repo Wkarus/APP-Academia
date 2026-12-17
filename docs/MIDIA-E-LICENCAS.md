@@ -38,3 +38,9 @@ O campo `media` de cada exercício pode ser trocado. Edite `data/media-overrides
 ```
 
 Depois rode `npm run dados` e `npm run build`. O componente `MidiaExercicio` já aceita `webp-animado`, `mp4` (loop sem som), `gif` e `quadros`. Nada mais precisa mudar. A tela de créditos mostra a fonte e a licença de cada exercício.
+
+## Exceções de mídia (media-overrides)
+
+| Exercício | Fonte | Licença | Motivo |
+|---|---|---|---|
+| Rosca no banco inclinado (`Incline_Dumbbell_Curl`) | Ilustração de gustavo5 no wger (https://wger.de/en/exercise/204/view/) | CC-BY-SA 4.0. A animação do app é uma adaptação (quadros de início e fim) e segue a mesma licença. | As fotos da free-exercise-db mostram o cotovelo vindo para a frente, que é a execução errada. |
