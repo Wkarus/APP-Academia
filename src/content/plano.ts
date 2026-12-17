@@ -91,8 +91,8 @@ export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
     diferenca: 'Braços trabalhados um de cada vez para corrigir o lado mais fraco (comece por ele; o outro faz as mesmas repetições). Bi-sets deixam o treino em ~65 min.',
   },
   'plano-sup-b': {
-    foco: 'Peito alto (supino inclinado), costas (remada na polia e puxada supinada), ombro lateral (4 séries) e braço: rosca inclinada + tríceps na polia com um braço, rosca inversa (antebraço) e Pallof.',
-    diferenca: 'Mesmo estilo pesado do A, em outros ângulos. É o único dia com elevação lateral (ombro mais largo) e peito superior. Fecha com Pallof (abdômen e oblíquos resistindo à rotação).',
+    foco: 'Peito alto (supino inclinado), costas (remada na polia e puxada supinada), ombro lateral (4 séries) e braço: rosca inclinada + tríceps na polia com um braço, rosca inversa (antebraço) e abdominal bicicleta.',
+    diferenca: 'Mesmo estilo pesado do A, em outros ângulos. É o único dia com elevação lateral (ombro mais largo) e peito superior.',
   },
   'plano-inf-a': {
     foco: 'Quadríceps (agachamento goblet, afundo), posteriores (stiff) e panturrilha. Só 4 exercícios, ~30 min.',

@@ -38,7 +38,7 @@ export const BLOCO = {
       i('Incline_Dumbbell_Curl', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: '· bi-set com o tríceps na polia' }),
       i('Cable_One_Arm_Tricep_Extension', 3, 10, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: '· logo depois da rosca' }),
       i('Reverse_Barbell_Curl', 3, 12, 15, 60, { nota: 'antebraço' }),
-      i('Pallof_Press', 3, 10, 12, 45, { nota: 'cada lado' }),
+      i('Air_Bike', 3, 12, 15, 45, { nota: 'cada lado, devagar, lombar colada no chão' }),
     ],
   },
   'plano-inf-a': {

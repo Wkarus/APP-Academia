@@ -231,6 +231,20 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj13.migracoes ?? []), 'triceps-v1'] })
     }
+
+    // Pedido do usuário: trocar o Pallof press do Superior B pelo abdominal bicicleta
+    const aj14 = await db.ajustes.get('app')
+    if (aj14 && !(aj14.migracoes ?? []).includes('sem-pallof-v1')) {
+      const b = await db.rotinas.get('plano-sup-b')
+      const bici = BLOCO['plano-sup-b'].itens.find((x) => x.exId === 'Air_Bike')
+      if (b && bici) {
+        const tinha = b.itens.find((x) => x.exId === 'Pallof_Press')
+        let itens = b.itens.filter((x) => x.exId !== 'Pallof_Press')
+        if (!itens.some((x) => x.exId === 'Air_Bike')) itens = [...itens, { ...bici, series: tinha?.series ?? bici.series }]
+        await db.rotinas.put({ ...b, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj14.migracoes ?? []), 'sem-pallof-v1'] })
+    }
   })
 }
 
