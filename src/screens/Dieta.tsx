@@ -8,7 +8,7 @@ import { Icone } from '../components/Icone'
 import type { Objetivo } from '../lib/types'
 import { useSearchParams } from 'react-router-dom'
 import { AbaReceitas, FolhaReceita } from '../components/Receitas'
-import { BotaoComerAgora, FolhaComerAgora, ListaRefeicoesHoje } from '../components/ComerAgora'
+import { BotaoComerAgora, FolhaComerAgora, ListaRefeicoesHoje, BalancoDia } from '../components/ComerAgora'
 import { slotDoHorario, receitasPara, fatorPara, SLOT_NOME, type Receita } from '../content/receitas'
 
 type Aba = 'hoje' | 'plano' | 'receitas' | 'guias' | 'calc'
@@ -79,6 +79,8 @@ function AbaHoje() {
           </div>
         </div>
       </Card>
+
+      <BalancoDia />
 
       <BotaoComerAgora />
 

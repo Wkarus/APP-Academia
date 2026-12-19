@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { mifflin } from '../content/dieta'
 import { db } from '../lib/db'
 import { hojeISO, duracao } from '../lib/datas'
 import { useAjustes } from '../lib/hooks'
@@ -6,7 +8,7 @@ import { normalizar } from '../lib/exercicios'
 import { useDiaRefeicoes, useTreinoRecente, type RefeicaoDoDia } from '../lib/refeicoesDia'
 import { ALIMENTOS, type Alimento } from '../content/alimentos'
 import { RECEITAS, fatorPara, macrosReceita, type Receita } from '../content/receitas'
-import { Botao, BotaoIcone, Card, Chip, Folha, Aviso, Secao, cx } from './ui'
+import { Barra, Botao, BotaoIcone, Card, Chip, Folha, Aviso, Secao, cx } from './ui'
 import { Icone } from './Icone'
 import { CardReceita, FolhaReceita, useNaoCurto } from './Receitas'
 
@@ -23,6 +25,57 @@ async function registrar(ref: RefeicaoDoDia | null, nome: string, kcal: number, 
 
 async function pular(ref: RefeicaoDoDia) {
   await db.refeicoes.add({ data: hojeISO(), horario: agoraHM(), nome: `${ref.plano.nome} (pulada)`, kcal: 0, proteina: 0, planoHorario: ref.plano.horario, pulada: true })
+}
+
+/** Gasto do dia estimado (Mifflin-St Jeor × atividade), com o peso mais recente registrado */
+export function useGastoEstimado(): number | null {
+  const aj = useAjustes()
+  const ultimo = useLiveQuery(() => db.medidas.orderBy('data').reverse().filter((m) => !!m.peso).first(), [])
+  const peso = ultimo?.peso ?? aj.pesoKg
+  if (!peso || !aj.alturaCm || !aj.idade) return null
+  return Math.round((mifflin(aj.sexo ?? 'm', peso, aj.alturaCm, aj.idade) * (aj.atividade ?? 1.55)) / 10) * 10
+}
+
+/** Balanço do dia: comido × meta × gasto estimado, com o déficit e o botão de registrar */
+export function BalancoDia({ compacto }: { compacto?: boolean }) {
+  const aj = useAjustes()
+  const dia = useDiaRefeicoes()
+  const gasto = useGastoEstimado()
+  const [registrar, setRegistrar] = useState(false)
+  const comido = r0(dia.consumidoK)
+  const meta = aj.metaKcal
+  const passou = comido - meta
+  const deficitAgora = gasto ? gasto - comido : null
+  const deficitMeta = gasto ? gasto - meta : null
+  const status = passou <= 0
+    ? { cor: 'bg-ok/15 text-ok', txt: `Dentro da meta · faltam ${-passou} kcal` }
+    : gasto && comido < gasto
+      ? { cor: 'bg-amber/15 text-amber', txt: `Passou ${passou} kcal da meta, mas ainda em déficit` }
+      : { cor: 'bg-warn/15 text-warn', txt: gasto ? 'Sem déficit hoje: comeu mais do que gasta' : `Passou ${passou} kcal da meta` }
+  return (
+    <div className={cx(!compacto && 'rounded-[20px] bg-s1 p-4')}>
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="text-sm text-tx2">Comido hoje</p>
+        <p className="tnum text-sm text-tx2">Meta {meta} kcal{gasto ? ` · gasta ~${gasto}` : ''}</p>
+      </div>
+      <p className="tnum font-display text-4xl font-bold">{comido} <span className="text-lg text-tx2">kcal · {r0(dia.consumidoP)} g prot.</span></p>
+      <Barra valor={comido} max={meta} cor={passou > 0 ? 'bg-warn' : undefined} className="mt-2" />
+      <p className={cx('mt-3 inline-flex min-h-8 items-center rounded-full px-3 text-sm font-semibold', status.cor)}>{status.txt}</p>
+      {gasto ? (
+        <p className="tnum mt-2 text-sm text-tx2">
+          {passou <= 0
+            ? <>Fechando o dia na meta, o déficit fica em <strong className="text-tx">~{deficitMeta} kcal</strong> (≈ {String(((deficitMeta! * 7) / 7700).toFixed(1)).replace('.', ',')} kg de gordura por semana).</>
+            : deficitAgora! > 0
+              ? <>Se parar por aqui, o déficit do dia fica em <strong className="text-tx">~{deficitAgora} kcal</strong>.</>
+              : <>Hoje passou do que o corpo gasta. Amanhã, volte para a meta normal: não compense comendo muito pouco.</>}
+        </p>
+      ) : (
+        <p className="mt-2 text-sm text-tx2">Para ver o déficit, preencha idade, altura e peso em <strong>Dieta → Macros</strong>.</p>
+      )}
+      <Botao grande icone="mais" className="mt-3 w-full" onClick={() => setRegistrar(true)}>Registrar o que comi</Botao>
+      {registrar && <MontarRefeicao refeicao={dia.proxima} onFechar={() => setRegistrar(false)} />}
+    </div>
+  )
 }
 
 /** Botão grande que abre o "O que eu como agora?" */
@@ -173,6 +226,7 @@ function ComprarFora({ kcal, onEscolher }: { kcal: number; onEscolher: (a: Alime
 /** Montar uma refeição com vários alimentos (ex.: 3 ovos mexidos + cappuccino + 4 pães de queijo) */
 export function MontarRefeicao({ refeicao, onFechar, onSalvo }: { refeicao: RefeicaoDoDia | null; onFechar: () => void; onSalvo?: () => void }) {
   const aj = useAjustes()
+  const diaAtual = useDiaRefeicoes()
   const [q, setQ] = useState('')
   const [itens, setItens] = useState<{ a: Alimento; qtd: number }[]>([])
   const [manual, setManual] = useState({ nome: '', kcal: '', proteina: '' })
@@ -241,6 +295,7 @@ export function MontarRefeicao({ refeicao, onFechar, onSalvo }: { refeicao: Refe
 
         <div className="tnum rounded-2xl bg-amber/10 p-3 text-center">
           Total: <strong>{r0(tot.k + (Number(manual.kcal) || 0))} kcal · {r0(tot.p + (Number(manual.proteina) || 0))} g proteína</strong>
+          <span className="mt-1 block text-sm text-tx2">No dia, depois disso: {r0(diaAtual.consumidoK + tot.k + (Number(manual.kcal) || 0))} de {aj.metaKcal} kcal</span>
         </div>
         <Botao grande className="w-full" icone="check" disabled={!itens.length && !manual.nome} onClick={salvar}>Salvar</Botao>
       </div>
