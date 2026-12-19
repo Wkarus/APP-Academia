@@ -63,6 +63,21 @@ export const BLOCO = {
   },
 } as const
 
+/** Treino extra para o dia livre (pedido do usuário): peito de cima, parte de baixo do bíceps e abdômen */
+export const DIA_LIVRE = {
+  subtitulo: 'Peito de cima, parte de baixo do bíceps e abdômen (~45 min) · use num dia livre',
+  itens: [
+    i('Incline_Dumbbell_Press', 4, 8, 10, 120, { nota: 'banco a 30° (não 45°)' }),
+    i('Low_Cable_Crossover', 3, 12, 15, 60, { nota: 'de baixo para cima, até a altura do queixo' }),
+    i('Incline_Dumbbell_Flyes', 3, 10, 12, 60, { nota: 'banco a 30° · desça devagar até alongar' }),
+    i('Decline_Push-Up', 2, 8, 15, 60, { nota: 'pés no banco · pare com 2 repetições sobrando' }),
+    i('One_Arm_Dumbbell_Preacher_Curl', 3, 8, 12, 60, { unilateral: true, extraLadoFraco: 1, nota: 'braço apoiado no encosto do banco · desça até quase esticar' }),
+    i('Concentration_Curls', 3, 10, 12, 45, { unilateral: true, extraLadoFraco: 1, nota: 'aperte 1 s em cima' }),
+    i('Air_Bike', 3, 15, 15, 45, { nota: 'cada lado · bi-set com o reverso' }),
+    i('Reverse_Crunch', 3, 12, 15, 45),
+  ],
+}
+
 export type DuracaoProjeto = 8 | 12
 
 /** Modo acelerado: 8 semanas, déficit maior, proteína mais alta e meta de passos */

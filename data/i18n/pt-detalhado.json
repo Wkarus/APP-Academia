@@ -510,5 +510,35 @@
       "Não esticar o braço inteiro embaixo",
       "Carga pesada demais, balançando o corpo"
     ]
+  },
+  "Low_Cable_Crossover": {
+    "n": "Crossover de baixo para cima (peito superior)",
+    "s": [
+      "Coloque as duas polias embaixo e segure um puxador em cada mão. Dê um passo à frente.",
+      "Cotovelos levemente dobrados e fixos, palmas viradas para cima e para a frente.",
+      "Puxe em arco para cima e para dentro até as mãos se encontrarem na altura do queixo.",
+      "Aperte a parte de cima do peito 1 s e volte devagar até alongar."
+    ],
+    "e": [
+      "Puxar com os braços dobrando o cotovelo",
+      "Subir acima da cabeça (vira ombro)",
+      "Ombros subindo para a orelha",
+      "Carga pesada demais, balançando o corpo"
+    ]
+  },
+  "One_Arm_Dumbbell_Preacher_Curl": {
+    "n": "Rosca Scott unilateral com halter (no banco)",
+    "s": [
+      "Deixe o encosto do banco inclinado bem alto e fique de pé atrás dele.",
+      "Apoie a parte de trás do braço inteira no encosto, com a axila encaixada no topo.",
+      "Suba o halter sem tirar o braço do apoio e aperte em cima.",
+      "Desça devagar (3 s) até o braço ficar quase esticado: é essa parte que trabalha o bíceps perto do cotovelo."
+    ],
+    "e": [
+      "Não descer até embaixo (perde a parte de baixo do bíceps)",
+      "Tirar o cotovelo do apoio",
+      "Soltar o peso de uma vez no final (força o cotovelo)",
+      "Começar pelo braço mais forte"
+    ]
   }
 }
