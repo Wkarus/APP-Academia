@@ -255,7 +255,7 @@ export function MontarRefeicao({ refeicao, onFechar, onSalvo }: { refeicao: Refe
   return (
     <Folha aberta onFechar={onFechar} titulo={refeicao ? `O que comi: ${refeicao.plano.nome.replace(/ \(.*\)/, '')}` : 'O que comi'} alta>
       <div className="space-y-4">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: ovo, pão de queijo, cappuccino…" className="min-h-12 w-full rounded-2xl border border-line bg-s2 px-4" autoFocus />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: ovo, pão de queijo, Outback, Big Mac…" className="min-h-12 w-full rounded-2xl border border-line bg-s2 px-4" autoFocus />
         {lista.length > 0 && (
           <ul className="space-y-1">
             {lista.map((a) => (
