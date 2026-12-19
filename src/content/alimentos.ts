@@ -10,7 +10,7 @@ export interface Alimento {
   g: number
   kcal: number
   proteina: number
-  grupo: 'proteina' | 'carbo' | 'fruta' | 'laticinio' | 'gordura' | 'vegetal' | 'lanche' | 'bebida' | 'pronto'
+  grupo: 'proteina' | 'carbo' | 'fruta' | 'laticinio' | 'gordura' | 'vegetal' | 'lanche' | 'bebida' | 'pronto' | 'restaurante'
   /** marca alimentos que podem conter peixe/frutos do mar escondidos */
   alerta?: string
 }
@@ -133,6 +133,41 @@ export const ALIMENTOS: Alimento[] = [
   a('caesar', 'Salada Caesar (molho pronto)', '1 prato', 200, 300, 14, 'pronto', 'Molho Caesar tradicional leva anchova.'),
   a('yakisoba', 'Yakisoba de frango', '1 porção (300 g)', 300, 420, 22, 'pronto', 'Pode levar molho de ostra ou dashi (peixe). Confirme no restaurante.'),
   a('acaraje-sem', 'Acarajé (sem camarão)', '1 unidade', 150, 400, 10, 'pronto', 'Vatapá e caruru costumam levar camarão seco e pó de camarão.'),
+
+  // Restaurantes e fast-food — ESTIMATIVAS para registrar refeições fora de casa.
+  // Fontes: tabela nutricional oficial do Outback (EUA) e páginas de menu do Outback;
+  // FatSecret Brasil / Tabela TACO online (marcas) para McDonald's, Burger King e Subway;
+  // tabelas oficiais de McDonald's (EUA) quando não há dado brasileiro. Porções no Brasil
+  // podem variar; os valores foram arredondados para CIMA (melhor sobrar do que faltar).
+  // Use o botão − / + em passos de 0,5 para registrar meia porção, 1/3 etc.
+  a('outback-burger', 'Outback · Hambúrguer (Outbacker / com cheddar e bacon)', '1 sanduíche inteiro', 380, 1250, 60, 'restaurante'),
+  a('outback-fritas', 'Outback · Fritas do acompanhamento', '1 porção (200 g)', 200, 400, 5, 'restaurante'),
+  a('outback-fritas-cheddar', 'Outback · Fritas com cheddar e bacon (acompanhamento)', '1 porção do lanche', 230, 550, 15, 'restaurante'),
+  a('outback-aussie-fries', 'Outback · Aussie Cheese Fries (entrada inteira)', '1 porção inteira (para dividir)', 650, 1950, 66, 'restaurante'),
+  a('outback-mac', 'Outback · Mac and cheese', '1 porção', 300, 720, 25, 'restaurante'),
+  a('outback-onion', "Outback · Bloomin' Onion (cebola inteira)", '1 cebola inteira (para dividir)', 600, 1950, 20, 'restaurante'),
+  a('outback-chicken-finger', 'Outback · Chicken Finger (tiras de frango empanado)', '1 porção (200 g)', 200, 480, 30, 'restaurante'),
+  a('outback-ribs', 'Outback · Costela (Ribs on the Barbie)', '1/2 costela', 350, 900, 55, 'restaurante'),
+  a('outback-file', 'Outback · Filé grelhado (Victoria/Sirloin)', '1 bife (~200 g)', 200, 420, 52, 'restaurante'),
+  a('outback-pao', 'Outback · Pão australiano com manteiga', '1/4 do pão + manteiga', 90, 230, 6, 'restaurante'),
+  a('mc-bigmac', "McDonald's · Big Mac", '1 sanduíche', 215, 520, 26, 'restaurante'),
+  a('mc-quarteirao', "McDonald's · Quarteirão com queijo", '1 sanduíche', 200, 520, 30, 'restaurante'),
+  a('mc-mcchicken', "McDonald's · McChicken", '1 sanduíche', 145, 400, 14, 'restaurante'),
+  a('mc-cheeseburger', "McDonald's · Cheeseburger", '1 sanduíche', 115, 300, 15, 'restaurante'),
+  a('mc-nuggets', "McDonald's · McNuggets", '10 unidades', 160, 420, 23, 'restaurante'),
+  a('mc-fritas', "McDonald's · Batata frita média", '1 média', 110, 340, 4, 'restaurante'),
+  a('mc-casquinha', "McDonald's · Casquinha", '1 unidade', 90, 170, 4, 'restaurante'),
+  a('bk-whopper', 'Burger King · Whopper', '1 sanduíche', 325, 720, 32, 'restaurante'),
+  a('bk-whopper-jr', 'Burger King · Whopper Jr.', '1 sanduíche', 160, 340, 16, 'restaurante'),
+  a('bk-fritas', 'Burger King · Batata frita média', '1 média', 120, 380, 4, 'restaurante'),
+  a('subway-teriyaki', 'Subway · Frango teriyaki 15 cm', '1 sanduíche 15 cm', 265, 330, 23, 'restaurante'),
+  a('subway-frango', 'Subway · Peito de frango 15 cm', '1 sanduíche 15 cm', 230, 300, 22, 'restaurante'),
+  a('x-salada', 'Lanchonete · X-salada', '1 sanduíche', 250, 550, 28, 'restaurante'),
+  a('x-tudo', 'Lanchonete · X-tudo', '1 sanduíche', 400, 950, 45, 'restaurante'),
+  a('pastel-carne', 'Pastel de carne (feira)', '1 unidade grande', 150, 320, 10, 'restaurante'),
+  a('esfiha-carne', 'Esfiha aberta de carne', '1 unidade', 70, 170, 8, 'restaurante'),
+  a('acai-tigela', 'Açaí na tigela com granola e banana', '1 tigela de 300 ml', 330, 500, 6, 'restaurante'),
+  a('refrigerante-lata', 'Refrigerante normal', '1 lata (350 ml)', 350, 150, 0, 'bebida'),
 ]
 
 export const INGREDIENTES_ESCONDIDOS = [
