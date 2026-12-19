@@ -13,7 +13,7 @@ import { MidiaExercicio } from '../components/MidiaExercicio'
 import { Boasvindas } from '../components/Boasvindas'
 import { ChecklistPreTreino } from '../components/ChecklistPreTreino'
 import { hojeISO } from '../lib/datas'
-import { BotaoComerAgora } from '../components/ComerAgora'
+import { BotaoComerAgora, BalancoDia } from '../components/ComerAgora'
 import { useDiaRefeicoes } from '../lib/refeicoesDia'
 import { useProjeto } from '../lib/projeto'
 import { CardProjeto } from '../components/Projeto'
@@ -36,7 +36,6 @@ export default function Hoje() {
   const feitos = sessoes ? diasTreinados(sessoes) : new Set<string>()
   const treinouHoje = feitos.has(hojeISO())
   const seq = sessoes && rotinas ? sequencia(sessoes, rotinas, plano) : 0
-  const kcal = refeicoes.filter((r) => !r.pulada).reduce((t, r) => t + r.kcal, 0)
   const prot = refeicoes.filter((r) => !r.pulada).reduce((t, r) => t + r.proteina, 0)
   const diaRef = useDiaRefeicoes()
   const projeto = useProjeto()
@@ -166,17 +165,10 @@ export default function Hoje() {
       {/* Dieta e água */}
       <Secao titulo="Alimentação" acao={<Link to="/dieta" className="min-h-10 inline-flex items-center text-sm font-semibold text-amber">Ver dieta</Link>}>
         <Card>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-sm text-tx2">Calorias</p>
-              <p className="tnum font-display text-2xl font-bold">{kcal}<span className="text-base text-tx2"> / {aj.metaKcal}</span></p>
-              <Barra valor={kcal} max={aj.metaKcal} className="mt-2" />
-            </div>
-            <div>
-              <p className="text-sm text-tx2">Proteína</p>
-              <p className="tnum font-display text-2xl font-bold">{prot}<span className="text-base text-tx2"> / {aj.metaProteina} g</span></p>
-              <Barra valor={prot} max={aj.metaProteina} cor="bg-ok" className="mt-2" />
-            </div>
+          <BalancoDia compacto />
+          <div className="mt-3">
+            <div className="flex items-baseline justify-between"><p className="text-sm text-tx2">Proteína</p><p className="tnum text-sm text-tx2">{prot} / {aj.metaProteina} g</p></div>
+            <Barra valor={prot} max={aj.metaProteina} cor="bg-ok" className="mt-1" />
           </div>
           {proxima && (
             <Link to="/dieta" className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-s2 p-3">
