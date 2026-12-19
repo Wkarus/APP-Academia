@@ -245,6 +245,25 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj14.migracoes ?? []), 'sem-pallof-v1'] })
     }
+
+    // Rotina ajustada pelo personal do usuário: substitui os 4 treinos de força e o core/punho do cardio e da corrida
+    const aj15 = await db.ajustes.get('app')
+    if (aj15 && !(aj15.migracoes ?? []).includes('personal-v1')) {
+      for (const id of ['plano-sup-a', 'plano-sup-b', 'plano-inf-a', 'plano-inf-b'] as const) {
+        const r = await db.rotinas.get(id)
+        if (r) await db.rotinas.put({ ...r, subtitulo: BLOCO[id].subtitulo, progressaoPlano: false, itens: BLOCO[id].itens.map((x) => ({ ...x })) })
+      }
+      const extras = new Set([...CIRCUITO_CORE, ...PUNHO].map((x) => x.exId).concat(['Dead_Bug']))
+      for (const id of ['plano-cardio', 'plano-corrida']) {
+        const r = await db.rotinas.get(id)
+        const base = rotinasPlano.find((x) => x.id === id)
+        if (!r || !base) continue
+        const aerobico = r.itens.filter((x) => !extras.has(x.exId)).map((x) => (id === 'plano-cardio' && x.minutos ? { ...x, minutos: 30 } : x))
+        const novos = base.itens.filter((x) => extras.has(x.exId)).map((x) => ({ ...x }))
+        await db.rotinas.put({ ...r, subtitulo: base.subtitulo, itens: [...aerobico, ...novos] })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj15.migracoes ?? []), 'personal-v1'] })
+    }
   })
 }
 
