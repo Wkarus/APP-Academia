@@ -1,5 +1,5 @@
 import type { ItemRotina, Rotina } from '../lib/types'
-import { BLOCO } from './projeto'
+import { BLOCO, DIA_LIVRE } from './projeto'
 
 const cardio = (exId: string, minutos = 25): ItemRotina => ({
   exId, series: 1, repMin: 0, repMax: 0, descansoSeg: 0, minutos,
@@ -65,6 +65,10 @@ export const PLANO: Rotina[] = [
     id: 'plano-corrida', nome: 'Corrida + core', subtitulo: 'Trote e caminhada progressivos, em ritmo de conversa + 10 min de abdômen', dias: [6], tipo: 'cardio', ordem: 6,
     itens: [CORRIDA, ...CIRCUITO_CORE],
   },
+  {
+    id: 'plano-livre', nome: 'Dia livre: peito de cima + bíceps', subtitulo: DIA_LIVRE.subtitulo, dias: [], tipo: 'forca', progressaoPlano: false, ordem: 7,
+    itens: DIA_LIVRE.itens.map((x) => ({ ...x })),
+  },
 ]
 
 /** 1ª versão dos dias de perna — usada para atualizar quem ainda não personalizou */
@@ -86,6 +90,10 @@ export function seriesDaSemana(item: ItemRotina, rotina: Rotina, semana: number,
 
 /** O que cada dia do Meu plano trabalha de diferente (mostrado em Treinos) */
 export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
+  'plano-livre': {
+    foco: 'Parte de cima do peito (supino e crucifixo a 30°, crossover de baixo para cima e flexão com os pés no banco), parte de baixo do bíceps, perto do cotovelo (rosca Scott e concentrada, com 1 série extra no esquerdo) e abdômen.',
+    diferenca: 'Sem dia fixo: use num dia que sobrou (ex.: sábado, se já correu na sexta). Deixe 1–2 repetições sobrando para chegar inteiro no Superior A.',
+  },
   'plano-sup-a': {
     foco: 'Peito (supino reto + crossover de cima para baixo), costas (puxada alta e remada), ombro lateral e posterior (elevação lateral + face pull) e braço com foco em antebraço: rosca alternada + francês com um braço, rosca martelo e farmer\'s walk.',
     diferenca: 'Braços trabalhados um de cada vez para corrigir o lado mais fraco (comece por ele; o outro faz as mesmas repetições). Bi-sets deixam o treino em ~65 min.',

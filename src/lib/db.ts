@@ -264,6 +264,14 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj15.migracoes ?? []), 'personal-v1'] })
     }
+
+    // Treino do dia livre (peito de cima + parte de baixo do bíceps + abdômen)
+    const aj16 = await db.ajustes.get('app')
+    if (aj16 && !(aj16.migracoes ?? []).includes('dia-livre-v1')) {
+      const livre = rotinasPlano.find((r) => r.id === 'plano-livre')
+      if (livre && !(await db.rotinas.get('plano-livre'))) await db.rotinas.put({ ...livre, itens: livre.itens.map((x) => ({ ...x })) })
+      await db.ajustes.update('app', { migracoes: [...(aj16.migracoes ?? []), 'dia-livre-v1'] })
+    }
   })
 }
 
