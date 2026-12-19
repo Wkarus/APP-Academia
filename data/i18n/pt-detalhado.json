@@ -495,5 +495,20 @@
       "Mexer o cotovelo"
     ],
     "r": "Respiração natural."
+  },
+  "Incline_Dumbbell_Curl": {
+    "n": "Rosca no banco inclinado",
+    "s": [
+      "Encosto entre 45° e 60°. Sente com costas, ombros e cabeça apoiados no banco.",
+      "Deixe os braços pendurados retos para baixo, um pouco atrás da linha do tronco, palmas para a frente.",
+      "Suba os halteres dobrando só o cotovelo: ele fica PARADO, apontando para o chão, sem vir para a frente.",
+      "Aperte o bíceps em cima e desça devagar (2–3 s) até esticar o braço por completo, sentindo alongar."
+    ],
+    "e": [
+      "Cotovelo vindo para a frente na subida (tira o alongamento, vira rosca normal)",
+      "Ombros saindo do encosto",
+      "Não esticar o braço inteiro embaixo",
+      "Carga pesada demais, balançando o corpo"
+    ]
   }
 }

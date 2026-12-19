@@ -15,15 +15,15 @@ export const PALLOF: ItemRotina = { exId: 'Pallof_Press', series: 3, repMin: 10,
 
 /** Circuito de core dos dias de cardio (~10 min, descanso curto) */
 export const CIRCUITO_CORE: ItemRotina[] = [
-  { exId: 'Cable_Crunch', series: 3, repMin: 10, repMax: 15, descansoSeg: 45, nota: 'com carga — suba o peso aos poucos' },
-  { exId: 'Side_Bridge', series: 3, repMin: 20, repMax: 30, descansoSeg: 30, unidade: 'seg', nota: 'cada lado' },
-  { exId: 'Reverse_Crunch', series: 3, repMin: 10, repMax: 15, descansoSeg: 30 },
+  { exId: 'Cable_Crunch', series: 4, repMin: 10, repMax: 15, descansoSeg: 45, nota: 'com carga — suba o peso aos poucos' },
+  { exId: 'Reverse_Crunch', series: 3, repMin: 12, repMax: 15, descansoSeg: 30 },
+  { exId: 'Side_Bridge', series: 3, repMin: 30, repMax: 45, descansoSeg: 30, unidade: 'seg', nota: 'cada lado' },
 ]
 
 /** Antebraço no dia de cardio (rápido, carga leve) */
 export const PUNHO: ItemRotina[] = [
-  { exId: 'Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench', series: 2, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
-  { exId: 'Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench', series: 2, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
+  { exId: 'Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench', series: 3, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
+  { exId: 'Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench', series: 3, repMin: 15, repMax: 20, descansoSeg: 30, unilateral: true },
 ]
 
 /**
@@ -50,8 +50,8 @@ export const PLANO: Rotina[] = [
     itens: BLOCO['plano-inf-a'].itens.map((x) => ({ ...x })),
   },
   {
-    id: 'plano-cardio', nome: 'Cardio leve + core', subtitulo: '20-30 min moderado (escolha um aparelho) + 10 min de abdômen', dias: [3], tipo: 'cardio', ordem: 3,
-    itens: [cardio('Bicycling_Stationary', 25), cardio('Elliptical_Trainer', 25), ...CIRCUITO_CORE, ...PUNHO],
+    id: 'plano-cardio', nome: 'Cardio leve + core', subtitulo: '25-35 min moderado, zona 2 (escolha um aparelho) + abdômen e antebraço', dias: [3], tipo: 'cardio', ordem: 3,
+    itens: [cardio('Bicycling_Stationary', 30), cardio('Elliptical_Trainer', 30), ...CIRCUITO_CORE, ...PUNHO],
   },
   {
     id: 'plano-sup-b', nome: 'Superior B', subtitulo: BLOCO['plano-sup-b'].subtitulo, dias: [4], tipo: 'forca', progressaoPlano: false, ordem: 4,
@@ -91,8 +91,8 @@ export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
     diferenca: 'Braços trabalhados um de cada vez para corrigir o lado mais fraco (comece por ele; o outro faz as mesmas repetições). Bi-sets deixam o treino em ~65 min.',
   },
   'plano-sup-b': {
-    foco: 'Peito alto (supino inclinado), costas (remada na polia e puxada supinada), ombro lateral (4 séries) e braço: rosca inclinada + tríceps na polia com um braço, rosca inversa (antebraço) e Pallof.',
-    diferenca: 'Mesmo estilo pesado do A, em outros ângulos. É o único dia com elevação lateral (ombro mais largo) e peito superior. Fecha com Pallof (abdômen e oblíquos resistindo à rotação).',
+    foco: 'Peito alto (supino inclinado), costas (remada na polia e puxada supinada), ombro lateral (4 séries) e braço: rosca inclinada + tríceps na polia com um braço, rosca inversa (antebraço) e abdominal bicicleta.',
+    diferenca: 'Mesmo estilo pesado do A, em outros ângulos. É o único dia com elevação lateral (ombro mais largo) e peito superior.',
   },
   'plano-inf-a': {
     foco: 'Quadríceps (agachamento goblet, afundo), posteriores (stiff) e panturrilha. Só 4 exercícios, ~30 min.',
