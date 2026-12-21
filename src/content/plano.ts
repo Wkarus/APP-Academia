@@ -1,5 +1,5 @@
 import type { ItemRotina, Rotina } from '../lib/types'
-import { BLOCO, DIA_LIVRE } from './projeto'
+import { BLOCO, DIA_LIVRE, MOBILIDADE } from './projeto'
 
 const cardio = (exId: string, minutos = 25): ItemRotina => ({
   exId, series: 1, repMin: 0, repMax: 0, descansoSeg: 0, minutos,
@@ -37,6 +37,9 @@ export function faseCorrida(semana: number) {
   if (semana <= 8) return 'Fase 4: 2× (10 min trotando + 2 min caminhando) = 24 min'
   return 'Fase 5: 20-30 min de corrida contínua leve'
 }
+/** Caminhada inclinada na esteira ("incline walk"): gasta bem, sem impacto */
+export const CAMINHADA_INCLINADA: ItemRotina = { ...cardio('Walking_Treadmill', 30), nota: 'inclinada: 8–12% de inclinação, 4,5–5,5 km/h, sem segurar no corrimão' }
+
 export const CORRIDA: ItemRotina = { exId: 'Jogging_Treadmill', series: 1, repMin: 0, repMax: 0, descansoSeg: 0, minutos: 25, nota: 'fase-corrida' }
 
 /** Meu plano — 4 dias de força + 2 de cardio leve, treino às 9h. */
@@ -50,8 +53,8 @@ export const PLANO: Rotina[] = [
     itens: BLOCO['plano-inf-a'].itens.map((x) => ({ ...x })),
   },
   {
-    id: 'plano-cardio', nome: 'Cardio leve + core', subtitulo: '25-35 min moderado, zona 2 (escolha um aparelho) + abdômen e antebraço', dias: [3], tipo: 'cardio', ordem: 3,
-    itens: [cardio('Bicycling_Stationary', 30), cardio('Elliptical_Trainer', 30), ...CIRCUITO_CORE, ...PUNHO],
+    id: 'plano-cardio', nome: 'Cardio leve + core', subtitulo: '25-35 min moderado, zona 2 (bicicleta, elíptico ou caminhada inclinada) + abdômen e antebraço', dias: [3], tipo: 'cardio', ordem: 3,
+    itens: [cardio('Bicycling_Stationary', 30), cardio('Elliptical_Trainer', 30), CAMINHADA_INCLINADA, ...CIRCUITO_CORE, ...PUNHO],
   },
   {
     id: 'plano-sup-b', nome: 'Superior B', subtitulo: BLOCO['plano-sup-b'].subtitulo, dias: [4], tipo: 'forca', progressaoPlano: false, ordem: 4,
@@ -68,6 +71,10 @@ export const PLANO: Rotina[] = [
   {
     id: 'plano-livre', nome: 'Dia livre: peito de cima + bíceps', subtitulo: DIA_LIVRE.subtitulo, dias: [], tipo: 'forca', progressaoPlano: false, ordem: 7,
     itens: DIA_LIVRE.itens.map((x) => ({ ...x })),
+  },
+  {
+    id: 'plano-mobilidade', nome: 'Mobilidade + respiração', subtitulo: MOBILIDADE.subtitulo, dias: [], tipo: 'forca', progressaoPlano: false, ordem: 8,
+    itens: MOBILIDADE.itens.map((x) => ({ ...x })),
   },
 ]
 
@@ -90,6 +97,10 @@ export function seriesDaSemana(item: ItemRotina, rotina: Rotina, semana: number,
 
 /** O que cada dia do Meu plano trabalha de diferente (mostrado em Treinos) */
 export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
+  'plano-mobilidade': {
+    foco: 'Ombros, coluna (gato-vaca e rotação), quadril e parte de trás da coxa, ponte de glúteo e dead bug para o quadril empinado (anteversão pélvica), terminando com 1,5–2 min de respiração 4-6 para baixar a ansiedade.',
+    diferenca: 'Não cansa e não atrapalha o treino: faça depois da academia, antes de dormir ou nos dias de descanso. Estalinhos leves são normais; não force até doer.',
+  },
   'plano-livre': {
     foco: 'Parte de cima do peito (supino e crucifixo a 30°, crossover de baixo para cima e flexão com os pés no banco), parte de baixo do bíceps, perto do cotovelo (rosca Scott e concentrada, com 1 série extra no esquerdo) e abdômen.',
     diferenca: 'Sem dia fixo: use num dia que sobrou (ex.: sábado, se já correu na sexta). Deixe 1–2 repetições sobrando para chegar inteiro no Superior A.',
@@ -115,7 +126,7 @@ export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
     diferenca: 'Ritmo de conversa sempre. Calor: corra cedo, à noite ou na esteira com ventilador, e leve água. Se a fase pesar, repita a semana — não pule de fase.',
   },
   'plano-cardio': {
-    foco: 'Coração e recuperação: 20-30 min em ritmo de conversa (bicicleta OU elíptico — escolha um). Depois, circuito de core (abdominal na polia com carga, prancha lateral e abdominal reverso) e antebraço (flexão e extensão de punho).',
+    foco: 'Coração e recuperação: 25-35 min em ritmo de conversa (bicicleta, elíptico OU caminhada inclinada na esteira — escolha um). Depois, circuito de core (abdominal na polia com carga, prancha lateral e abdominal reverso) e antebraço (flexão e extensão de punho).',
     diferenca: 'Cardio leve de propósito. O core aqui garante abdômen mesmo se você pular um dia de perna.',
   },
 }

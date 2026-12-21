@@ -127,7 +127,7 @@ function CardRotina({ r, semana, onIniciar, compacto, dias = r.dias }: { r: Roti
           </div>
           <h3 className="mt-1 font-display text-2xl font-bold leading-tight">{r.nome}</h3>
           <p className="text-sm text-tx2">
-            {r.tipo === 'cardio' ? r.subtitulo ?? 'Cardio' : `${r.itens.length} exercícios · ${r.itens[0] ? seriesDaSemana(r.itens[0], r, semana) : 0} séries cada`}
+            {r.tipo === 'cardio' ? r.subtitulo ?? 'Cardio' : `${r.itens.length} exercícios · ${((n) => `${n} ${n === 1 ? 'série' : 'séries'}`)(r.itens[0] ? seriesDaSemana(r.itens[0], r, semana) : 0)} cada`}
           </p>
         </div>
         <Link to={`/treinos/rotina/${r.id}`} aria-label={`Editar ${r.nome}`} className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-s2"><Icone nome="lapis" size={20} /></Link>

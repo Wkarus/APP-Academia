@@ -180,7 +180,7 @@ export default function ModoTreino() {
       </nav>
 
       <main className="flex-1 px-3 pb-40">
-        {projetoAtivo && ativa.tipo === 'forca' && (
+        {projetoAtivo && ativa.tipo === 'forca' && ativa.rotinaId !== 'plano-mobilidade' && (
           <p className={cx('mb-3 rounded-2xl p-3 text-sm', projetoAtivo.deload ? 'bg-info/10' : 'bg-amber/10')}>
             <strong>Semana {projetoAtivo.semana} · {projetoAtivo.fase.nome}:</strong> {projetoAtivo.fase.treino}
           </p>
@@ -308,7 +308,7 @@ function ExercicioAtual(p: {
             {ex.secundarios.length > 0 && <> · {ex.secundarios.slice(0, 3).map((m) => MUSCULO_PT[m]).join(', ')}</>}
           </p>
           <p className="tnum mt-1 text-sm text-tx2">
-            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaCorrida(aj))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado` : `Meta: ${item.repMin}-${item.repMax} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''} · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}`}
+            {cardio && item.nota === 'fase-corrida' ? `${faseCorrida(semanaCorrida(aj))} · ritmo de conversa` : cardio ? `Meta: ${item.minutos ?? 25} min moderado${item.nota ? ` · ${item.nota}` : ''}` : `Meta: ${item.repMin === item.repMax ? item.repMin : `${item.repMin}-${item.repMax}`} ${item.unidade === 'seg' ? 'segundos' : 'reps'}${item.nota ? ` ${item.nota}` : ''}${item.descansoSeg > 0 ? ` · descanso ${Math.floor(item.descansoSeg / 60)}:${String(item.descansoSeg % 60).padStart(2, '0')}` : ''}`}
           </p>
           {item.unilateral && aj.ladoFraco && !cardio && (
             <p className="mt-1 text-sm text-amber">
