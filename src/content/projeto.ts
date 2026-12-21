@@ -80,7 +80,7 @@ export const DIA_LIVRE = {
 
 /** Mobilidade + respiração (~7 min): soltar o corpo depois da academia e baixar a ansiedade */
 export const MOBILIDADE = {
-  subtitulo: 'Soltar o corpo, corrigir o quadril empinado e acalmar a mente (~10 min) · depois do treino, antes de dormir ou no descanso',
+  subtitulo: 'Soltar o corpo, corrigir o quadril empinado e acalmar a mente (~10 min) · todo dia: de manhã e antes do treino',
   itens: [
     i('Arm_Circles', 1, 30, 30, 0, { unidade: 'seg', nota: 'metade para a frente, metade para trás' }),
     i('Cat_Stretch', 1, 40, 45, 0, { unidade: 'seg', nota: 'devagar, junto com a respiração' }),
