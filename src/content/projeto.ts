@@ -80,12 +80,14 @@ export const DIA_LIVRE = {
 
 /** Mobilidade + respiração (~7 min): soltar o corpo depois da academia e baixar a ansiedade */
 export const MOBILIDADE = {
-  subtitulo: 'Soltar o corpo e acalmar a mente (~7 min) · depois do treino, antes de dormir ou no descanso',
+  subtitulo: 'Soltar o corpo, corrigir o quadril empinado e acalmar a mente (~10 min) · depois do treino, antes de dormir ou no descanso',
   itens: [
     i('Arm_Circles', 1, 30, 30, 0, { unidade: 'seg', nota: 'metade para a frente, metade para trás' }),
     i('Cat_Stretch', 1, 40, 45, 0, { unidade: 'seg', nota: 'devagar, junto com a respiração' }),
     i('Worlds_Greatest_Stretch', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada lado' }),
     i('Kneeling_Hip_Flexor', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada lado · aperte o glúteo' }),
+    i('Butt_Lift_Bridge', 2, 10, 12, 0, { nota: 'encaixe o quadril (bumbum para dentro) e segure 2 s em cima' }),
+    i('Dead_Bug', 2, 8, 10, 0, { nota: 'cada lado · lombar colada no chão o tempo todo' }),
     i('Spinal_Stretch', 1, 30, 40, 0, { unidade: 'seg', nota: 'alterne os lados' }),
     i('Runners_Stretch', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada perna' }),
     i('Hug_Knees_To_Chest', 1, 30, 40, 0, { unidade: 'seg' }),

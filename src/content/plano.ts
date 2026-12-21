@@ -98,7 +98,7 @@ export function seriesDaSemana(item: ItemRotina, rotina: Rotina, semana: number,
 /** O que cada dia do Meu plano trabalha de diferente (mostrado em Treinos) */
 export const FOCO_PLANO: Record<string, { foco: string; diferenca: string }> = {
   'plano-mobilidade': {
-    foco: 'Ombros, coluna (gato-vaca e rotação), quadril e parte de trás da coxa, terminando com 1,5–2 min de respiração 4-6 para baixar a ansiedade.',
+    foco: 'Ombros, coluna (gato-vaca e rotação), quadril e parte de trás da coxa, ponte de glúteo e dead bug para o quadril empinado (anteversão pélvica), terminando com 1,5–2 min de respiração 4-6 para baixar a ansiedade.',
     diferenca: 'Não cansa e não atrapalha o treino: faça depois da academia, antes de dormir ou nos dias de descanso. Estalinhos leves são normais; não force até doer.',
   },
   'plano-livre': {
