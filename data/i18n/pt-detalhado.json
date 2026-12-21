@@ -390,19 +390,19 @@
     "r": "Respiração ritmada e confortável."
   },
   "Walking_Treadmill": {
-    "n": "Caminhada na esteira",
+    "n": "Caminhada na esteira (inclinada)",
     "s": [
-      "Comece em velocidade baixa para aquecer.",
-      "Passadas naturais, tronco ereto e braços soltos.",
-      "Ajuste velocidade/inclinação para esforço moderado.",
-      "Desacelere nos últimos 3 minutos."
+      "Suba na esteira e comece em 4–5 km/h, sem inclinação, por 2–3 minutos para aquecer.",
+      "Suba a inclinação aos poucos até 8–12% e ajuste a velocidade para 4,5–5,5 km/h: deve dar para conversar, mas ofegante.",
+      "Tronco reto, passos naturais e braços soltos. Não segure no corrimão (isso tira o esforço das pernas).",
+      "Nos últimos 3 minutos, baixe a inclinação e a velocidade para desacelerar."
     ],
     "e": [
-      "Segurar nas laterais o tempo todo",
-      "Passada longa demais",
-      "Inclinação alta sem adaptação"
+      "Segurar no corrimão e se inclinar para trás",
+      "Começar já na inclinação máxima",
+      "Ir até ficar sem fôlego (é para ser moderado)"
     ],
-    "r": "Respiração confortável; deve ser possível conversar."
+    "r": "Respire pelo nariz e pela boca, num ritmo constante. Se não conseguir falar frases curtas, diminua."
   },
   "Cable_Crossover": {
     "n": "Crossover na polia (de cima para baixo)",
@@ -540,5 +540,109 @@
       "Soltar o peso de uma vez no final (força o cotovelo)",
       "Começar pelo braço mais forte"
     ]
+  },
+  "Arm_Circles": {
+    "n": "Círculos com os braços",
+    "s": [
+      "Em pé, pés na largura do quadril, braços esticados para os lados na altura dos ombros.",
+      "Faça círculos pequenos para a frente, aumentando aos poucos até ficarem grandes.",
+      "Na metade do tempo, inverta e faça os círculos para trás.",
+      "Mantenha o abdômen firme e os ombros longe das orelhas."
+    ],
+    "e": [
+      "Encolher os ombros",
+      "Fazer rápido e com tranco",
+      "Arquear a lombar"
+    ],
+    "r": "Respire solto e pelo nariz, sem prender o ar."
+  },
+  "Cat_Stretch": {
+    "n": "Gato-vaca (mobilidade da coluna)",
+    "s": [
+      "Fique de quatro: mãos embaixo dos ombros e joelhos embaixo do quadril.",
+      "Inspirando, desça a barriga, abra o peito e olhe levemente para a frente (vaca).",
+      "Soltando o ar, arredonde as costas para o teto, levando o queixo ao peito (gato).",
+      "Alterne devagar, vértebra por vértebra. Estalinhos leves na coluna são normais; dor não."
+    ],
+    "e": [
+      "Fazer rápido, sem controlar",
+      "Dobrar os cotovelos",
+      "Forçar a amplitude até doer"
+    ],
+    "r": "Inspire ao descer a barriga, solte o ar ao arredondar as costas."
+  },
+  "Worlds_Greatest_Stretch": {
+    "n": "Melhor alongamento do mundo (afundo com rotação)",
+    "s": [
+      "Dê um passo grande à frente em posição de afundo e apoie as duas mãos no chão, por dentro do pé da frente.",
+      "Leve o cotovelo do mesmo lado da perna da frente em direção ao chão, perto do pé.",
+      "Gire o tronco e suba esse braço esticado para o teto, olhando para a mão.",
+      "Volte, troque de lado na série seguinte. Quadril baixo e perna de trás esticada."
+    ],
+    "e": [
+      "Joelho da frente passando muito da ponta do pé",
+      "Girar só o braço, sem girar o peito",
+      "Prender a respiração"
+    ],
+    "r": "Solte o ar ao girar e abrir o braço, inspire ao voltar."
+  },
+  "Kneeling_Hip_Flexor": {
+    "n": "Alongamento do quadril ajoelhado",
+    "s": [
+      "Ajoelhe com uma perna à frente (joelho a 90°) e o outro joelho no chão (use uma toalha embaixo).",
+      "Contraia o glúteo da perna de trás e encaixe o quadril, como se fosse esconder o bumbum.",
+      "Leve o quadril um pouco à frente até sentir alongar a frente da coxa e do quadril de trás.",
+      "Segure sem arquear a lombar. Troque de lado na série seguinte."
+    ],
+    "e": [
+      "Arquear a lombar em vez de encaixar o quadril",
+      "Joelho da frente passando da ponta do pé",
+      "Ir até a dor"
+    ],
+    "r": "Respire fundo e devagar; a cada expiração, relaxe um pouco mais."
+  },
+  "Spinal_Stretch": {
+    "n": "Rotação da coluna sentado",
+    "s": [
+      "Sente na ponta de um banco ou cadeira, pés firmes no chão e coluna reta.",
+      "Cruze os braços no peito ou coloque as mãos atrás da cabeça.",
+      "Gire o tronco devagar para um lado, levando o peito junto, e segure 2–3 s.",
+      "Volte ao centro e gire para o outro lado. O quadril fica parado."
+    ],
+    "e": [
+      "Girar só o pescoço",
+      "Mexer o quadril junto",
+      "Dar trancos para estalar"
+    ],
+    "r": "Solte o ar ao girar, inspire ao voltar ao centro."
+  },
+  "Runners_Stretch": {
+    "n": "Alongamento de posterior em pé",
+    "s": [
+      "Em pé, dê um pequeno passo à frente com uma perna, calcanhar no chão e ponta do pé para cima.",
+      "Dobre levemente o joelho de trás e incline o tronco à frente com a coluna reta, empurrando o quadril para trás.",
+      "Desça as mãos pela perna até sentir alongar atrás da coxa. Segure.",
+      "Troque a perna na metade do tempo."
+    ],
+    "e": [
+      "Arredondar as costas para descer mais",
+      "Travar o joelho com força",
+      "Balançar o corpo"
+    ],
+    "r": "Respire devagar; solte o ar para descer um pouco mais."
+  },
+  "Hug_Knees_To_Chest": {
+    "n": "Abraçar os joelhos (alívio da lombar)",
+    "s": [
+      "Deite de costas no chão.",
+      "Traga os dois joelhos em direção ao peito e abrace-os pelas canelas.",
+      "Deixe a lombar encostar no chão e, se quiser, balance de leve de um lado para o outro.",
+      "Relaxe os ombros e o pescoço no chão."
+    ],
+    "e": [
+      "Tirar a cabeça do chão",
+      "Puxar com força até doer"
+    ],
+    "r": "Respire pela barriga, devagar, soltando o ar pela boca."
   }
 }

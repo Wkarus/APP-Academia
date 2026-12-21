@@ -272,6 +272,29 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       if (livre && !(await db.rotinas.get('plano-livre'))) await db.rotinas.put({ ...livre, itens: livre.itens.map((x) => ({ ...x })) })
       await db.ajustes.update('app', { migracoes: [...(aj16.migracoes ?? []), 'dia-livre-v1'] })
     }
+
+    // Rotina de mobilidade + respiração (sem dia fixo)
+    const aj17 = await db.ajustes.get('app')
+    if (aj17 && !(aj17.migracoes ?? []).includes('mobilidade-v1')) {
+      const mob = rotinasPlano.find((r) => r.id === 'plano-mobilidade')
+      if (mob && !(await db.rotinas.get('plano-mobilidade'))) await db.rotinas.put({ ...mob, itens: mob.itens.map((x) => ({ ...x })) })
+      await db.ajustes.update('app', { migracoes: [...(aj17.migracoes ?? []), 'mobilidade-v1'] })
+    }
+
+    // Caminhada inclinada como 3ª opção do cardio de quarta
+    const aj18 = await db.ajustes.get('app')
+    if (aj18 && !(aj18.migracoes ?? []).includes('incline-walk-v1')) {
+      const r = await db.rotinas.get('plano-cardio')
+      const base = rotinasPlano.find((x) => x.id === 'plano-cardio')
+      const cam = base?.itens.find((x) => x.exId === 'Walking_Treadmill')
+      if (r && base && cam && !r.itens.some((x) => x.exId === 'Walking_Treadmill')) {
+        const ultimoAerobico = r.itens.reduce((k, x, idx) => (x.minutos ? idx : k), -1)
+        const itens = [...r.itens]
+        itens.splice(ultimoAerobico + 1, 0, { ...cam })
+        await db.rotinas.put({ ...r, subtitulo: base.subtitulo, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj18.migracoes ?? []), 'incline-walk-v1'] })
+    }
   })
 }
 

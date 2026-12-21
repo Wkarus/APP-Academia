@@ -78,6 +78,21 @@ export const DIA_LIVRE = {
   ],
 }
 
+/** Mobilidade + respiração (~7 min): soltar o corpo depois da academia e baixar a ansiedade */
+export const MOBILIDADE = {
+  subtitulo: 'Soltar o corpo e acalmar a mente (~7 min) · depois do treino, antes de dormir ou no descanso',
+  itens: [
+    i('Arm_Circles', 1, 30, 30, 0, { unidade: 'seg', nota: 'metade para a frente, metade para trás' }),
+    i('Cat_Stretch', 1, 40, 45, 0, { unidade: 'seg', nota: 'devagar, junto com a respiração' }),
+    i('Worlds_Greatest_Stretch', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada lado' }),
+    i('Kneeling_Hip_Flexor', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada lado · aperte o glúteo' }),
+    i('Spinal_Stretch', 1, 30, 40, 0, { unidade: 'seg', nota: 'alterne os lados' }),
+    i('Runners_Stretch', 2, 30, 30, 0, { unidade: 'seg', nota: 'uma série de cada perna' }),
+    i('Hug_Knees_To_Chest', 1, 30, 40, 0, { unidade: 'seg' }),
+    i('forja_respiracao', 1, 90, 120, 0, { unidade: 'seg', nota: 'inspire 4, solte 6' }),
+  ],
+}
+
 export type DuracaoProjeto = 8 | 12
 
 /** Modo acelerado: 8 semanas, déficit maior, proteína mais alta e meta de passos */

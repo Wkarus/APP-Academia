@@ -96,6 +96,23 @@ EQUIP_OVERRIDE = {"Goblet_Squat": "dumbbell"}
 # Exercícios que não existem na base (sem mídia — mostram só mapa muscular)
 CUSTOM = [
     {
+        "id": "forja_respiracao",
+        "nome": "Respiração 4-6 (acalmar)",
+        "nameEn": "4-6 calming breathing",
+        "primarios": ["abdominals"], "secundarios": ["lower back"],
+        "equipamento": "body only", "equipamentoPt": "Peso corporal",
+        "dificuldade": "iniciante", "categoria": "Alongamento", "mecanica": "isolation", "forca": "static",
+        "passos": [
+            "Fique na postura da criança (sentado sobre os calcanhares, tronco à frente, testa no chão ou num apoio) ou deitado de costas com os joelhos dobrados.",
+            "Coloque uma mão na barriga. Inspire pelo nariz contando 4, enchendo a barriga (não o peito).",
+            "Solte o ar pela boca, devagar, contando 6, como se estivesse apagando uma vela de longe.",
+            "Repita pelo tempo combinado. A expiração mais longa que a inspiração é o que acalma.",
+        ],
+        "erros": ["Encher só o peito e subir os ombros", "Contar rápido demais", "Forçar a ponto de ficar tonto (se ficar, volte a respirar normal)"],
+        "respiracao": "Inspire 4 tempos pelo nariz, solte 6 tempos pela boca.",
+        "mediaFrom": "Childs_Pose",
+    },
+    {
         "id": "forja_cama_elastica",
         "nome": "Cama elástica (jump)",
         "nameEn": "Mini trampoline (rebounder)",
