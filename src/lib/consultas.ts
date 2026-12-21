@@ -26,8 +26,16 @@ export function rotinaDoDia(rotinas: Rotina[], planoAtivo = 'meu', dow = new Dat
   return doDia.find((r) => r.tipo === 'forca') ?? doDia[0] ?? null
 }
 
+/** Rotina diária (mobilidade + respiração): não conta como treino do dia nem na sequência */
+export const ROTINA_DIARIA = 'plano-mobilidade'
+
 export function diasTreinados(sessoes: Sessao[]) {
-  return new Set(sessoes.map((s) => hojeISO(new Date(s.inicio))))
+  return new Set(sessoes.filter((s) => s.rotinaId !== ROTINA_DIARIA).map((s) => hojeISO(new Date(s.inicio))))
+}
+
+/** Dias em que a rotina diária de mobilidade foi feita */
+export function diasMobilidade(sessoes: Sessao[]) {
+  return new Set(sessoes.filter((s) => s.rotinaId === ROTINA_DIARIA).map((s) => hojeISO(new Date(s.inicio))))
 }
 
 /**

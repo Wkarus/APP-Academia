@@ -1,7 +1,7 @@
 import { useNavigate, Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useAjustes, salvarAjustes } from '../lib/hooks'
-import { useRotinas, useSessoes, rotinaDoDia, rotinasDoPlano, sequencia, semanaAtual, diasTreinados, useRefeicoesDia, useAguaDia, somarAgua } from '../lib/consultas'
+import { useRotinas, useSessoes, rotinaDoDia, rotinasDoPlano, sequencia, semanaAtual, diasTreinados, diasMobilidade, ROTINA_DIARIA, useRefeicoesDia, useAguaDia, somarAgua } from '../lib/consultas'
 import { useExercicios, exPorId } from '../lib/exercicios'
 import { saudacao, semanaDoPlano, DIAS_CURTOS, DIAS } from '../lib/datas'
 import { useTreino } from '../lib/treino'
@@ -35,6 +35,16 @@ export default function Hoje() {
   const rotina = rotinas ? rotinaDoDia(rotinas, plano) : null
   const feitos = sessoes ? diasTreinados(sessoes) : new Set<string>()
   const treinouHoje = feitos.has(hojeISO())
+  const rotinaMob = rotinas?.find((r) => r.id === ROTINA_DIARIA) ?? null
+  const mob = sessoes ? diasMobilidade(sessoes) : new Set<string>()
+  const mobHoje = mob.has(hojeISO())
+  const mobSemana = (() => { let n = 0; const d = new Date(); for (let k = 0; k < 7; k++) { if (mob.has(hojeISO(d))) n++; d.setDate(d.getDate() - 1) } return n })()
+  const comecarMob = () => {
+    if (!rotinaMob) return
+    if (ativa) return nav('/treino')
+    iniciar(rotinaMob, semana, false, !!aj.ladoFraco)
+    nav('/treino')
+  }
   const seq = sessoes && rotinas ? sequencia(sessoes, rotinas, plano) : 0
   const prot = refeicoes.filter((r) => !r.pulada).reduce((t, r) => t + r.proteina, 0)
   const diaRef = useDiaRefeicoes()
@@ -103,6 +113,26 @@ export default function Hoje() {
       </Card>
 
       <CardProjeto />
+
+      {/* Rotina diária: mobilidade + respiração */}
+      {rotinaMob && (
+        <Card className={cx('mt-4', mobHoje && 'border-ok/40')}>
+          <div className="flex items-center gap-3">
+            <div className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-2xl', mobHoje ? 'bg-ok/15 text-ok' : 'bg-amber/15 text-amber')}>
+              <Icone nome={mobHoje ? 'check' : 'play'} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">Rotina diária: mobilidade + respiração</p>
+              <p className="text-sm text-tx2">{mobHoje ? `Feita hoje · ${mobSemana} de 7 dias na semana` : `~10 min · de manhã e antes do treino · ${mobSemana} de 7 dias na semana`}</p>
+            </div>
+          </div>
+          {!mobHoje && (
+            <Botao variante="secundario" icone="play" className="mt-3 w-full" onClick={comecarMob}>
+              {ativa ? 'Continuar treino em andamento' : 'Fazer agora'}
+            </Botao>
+          )}
+        </Card>
+      )}
 
       {/* Treino do dia */}
       <Secao titulo="Treino de hoje">
