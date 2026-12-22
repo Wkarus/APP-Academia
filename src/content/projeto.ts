@@ -42,9 +42,10 @@ export const BLOCO = {
     ],
   },
   'plano-inf-a': {
-    subtitulo: 'Curto (~40-45 min): frente da coxa, posteriores, panturrilha e abdômen',
+    subtitulo: 'Curto (~45-50 min): frente da coxa com extensora, posteriores, panturrilha e abdômen',
     itens: [
       i('Goblet_Squat', 4, 8, 12, 120),
+      i('Leg_Extensions', 3, 10, 15, 60, { nota: 'segure 1 s em cima, desça em 2–3 s' }),
       i('Stiff-Legged_Dumbbell_Deadlift', 4, 8, 12, 120),
       i('Dumbbell_Lunges', 3, 10, 12, 90, { nota: 'cada perna' }),
       i('Standing_Dumbbell_Calf_Raise', 4, 12, 20, 45),

@@ -76,12 +76,18 @@ CATEG = {
 # --- Minha academia -------------------------------------------------------
 # Halteres, barra olímpica, barra W, rack com polia, banco, anilhas, estação
 # Schwinn (supino/puxada — a confirmar), esteira, elíptico, bike, espaldar, cama
-# elástica. SEM leg press e SEM cadeira extensora/flexora.
+# elástica, cadeira extensora e Smith (rack com barra guiada). SEM leg press.
 GYM_EQUIP = {"dumbbell", "barbell", "e-z curl bar", "cable", "body only", None}
 GYM_MACHINE_OK = {
     "Bicycling_Stationary", "Elliptical_Trainer", "Walking_Treadmill",
     "Jogging_Treadmill", "Running_Treadmill", "Recumbent_Bike",
     "Machine_Bench_Press", "Leverage_Chest_Press",  # estação Schwinn (a confirmar)
+    # cadeira extensora (confirmada pelo usuário)
+    "Leg_Extensions", "Single-Leg_Leg_Extension",
+    # Smith (rack com barra guiada)
+    "Smith_Machine_Bench_Press", "Smith_Machine_Incline_Bench_Press", "Smith_Machine_Close-Grip_Bench_Press",
+    "Smith_Machine_Decline_Press", "Smith_Machine_Overhead_Shoulder_Press", "Smith_Machine_Squat",
+    "Smith_Machine_Bent_Over_Row", "Smith_Machine_Stiff-Legged_Deadlift", "Smith_Machine_Calf_Raise",
 }
 GYM_OTHER_OK = {"Front_Plate_Raise", "Plate_Twist", "Plate_Pinch", "Reverse_Plate_Curls",
                 "Bicycling"}
@@ -300,7 +306,7 @@ def main() -> int:
         eq = EQUIP_OVERRIDE.get(eid, x.get("equipment"))
         gym = (
             (eq in GYM_EQUIP or eid in GYM_MACHINE_OK or eid in GYM_OTHER_OK)
-            and not GYM_EXCLUDE.search(eid)
+            and (eid in GYM_MACHINE_OK or not GYM_EXCLUDE.search(eid))
         )
         if eq == "machine" and eid not in GYM_MACHINE_OK:
             gym = False
