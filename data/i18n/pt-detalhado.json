@@ -644,5 +644,160 @@
       "Puxar com força até doer"
     ],
     "r": "Respire pela barriga, devagar, soltando o ar pela boca."
+  },
+  "Leg_Extensions": {
+    "n": "Cadeira extensora",
+    "s": [
+      "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina e o rolo apoiado logo acima do tornozelo.",
+      "Sente com as costas apoiadas e segure as alças laterais.",
+      "Estique as pernas até ficarem retas, sem travar o joelho com tranco.",
+      "Segure 1 s em cima apertando a coxa e desça devagar, em 2–3 s."
+    ],
+    "e": [
+      "Jogar o peso com impulso.",
+      "Tirar o quadril do banco.",
+      "Descer rápido, deixando as placas baterem."
+    ],
+    "r": "Solte o ar ao esticar as pernas; puxe ao descer."
+  },
+  "Single-Leg_Leg_Extension": {
+    "n": "Cadeira extensora unilateral",
+    "s": [
+      "Mesmo ajuste da cadeira extensora (joelho no eixo, rolo acima do tornozelo).",
+      "Faça com uma perna de cada vez, com carga menor.",
+      "Estique a perna, segure 1 s em cima e desça devagar.",
+      "Comece pelo lado mais fraco e faça o mesmo número de repetições do outro lado."
+    ],
+    "e": [
+      "Usar a mesma carga das duas pernas juntas.",
+      "Girar o quadril para ajudar."
+    ],
+    "r": "Solte o ar ao esticar; puxe ao descer."
+  },
+  "Smith_Machine_Bench_Press": {
+    "n": "Supino reto no Smith",
+    "s": [
+      "Coloque o banco reto embaixo da barra, de forma que ela desça na linha do mamilo ou um pouco abaixo.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Mãos um pouco mais abertas que os ombros, escápulas para trás e para baixo, peito estufado.",
+      "Gire a barra para soltar dos ganchos, desça devagar até quase encostar no peito e empurre de volta.",
+      "No fim da série, gire a barra para prender nos ganchos."
+    ],
+    "e": [
+      "Barra descendo no pescoço.",
+      "Cotovelos abertos a 90°.",
+      "Bater a barra no peito."
+    ],
+    "r": "Puxe o ar ao descer; solte ao empurrar."
+  },
+  "Smith_Machine_Incline_Bench_Press": {
+    "n": "Supino inclinado no Smith",
+    "s": [
+      "Banco inclinado a 30–45° embaixo da barra, com ela descendo na parte de cima do peito, perto da clavícula.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Mãos um pouco mais abertas que os ombros, escápulas presas e peito para cima.",
+      "Solte a barra, desça devagar até perto do peito e empurre."
+    ],
+    "e": [
+      "Banco inclinado demais (vira exercício de ombro).",
+      "Tirar o quadril do banco."
+    ],
+    "r": "Puxe o ar ao descer; solte ao empurrar."
+  },
+  "Smith_Machine_Close-Grip_Bench_Press": {
+    "n": "Supino pegada fechada no Smith (tríceps)",
+    "s": [
+      "Banco reto embaixo da barra, com ela descendo na parte de baixo do peito.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Mãos na largura dos ombros (não mais juntas que isso), cotovelos perto do corpo.",
+      "Desça devagar e empurre esticando os braços. O foco é o tríceps."
+    ],
+    "e": [
+      "Mãos coladas uma na outra (machuca o punho).",
+      "Abrir os cotovelos."
+    ],
+    "r": "Puxe o ar ao descer; solte ao empurrar."
+  },
+  "Smith_Machine_Decline_Press": {
+    "n": "Supino declinado no Smith",
+    "s": [
+      "Banco declinado (cabeça mais baixa que o quadril) embaixo da barra, com ela descendo na parte de baixo do peito.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Mãos um pouco mais abertas que os ombros, escápulas presas.",
+      "Desça devagar e empurre. Trabalha mais a parte de baixo do peito."
+    ],
+    "e": [
+      "Barra descendo alto demais, perto do pescoço."
+    ],
+    "r": "Puxe o ar ao descer; solte ao empurrar."
+  },
+  "Smith_Machine_Overhead_Shoulder_Press": {
+    "n": "Desenvolvimento de ombro no Smith",
+    "s": [
+      "Banco com encosto reto (ou quase) embaixo da barra, que desce na frente do rosto até a altura do queixo.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Mãos um pouco mais abertas que os ombros.",
+      "Empurre a barra para cima até quase esticar os braços e desça devagar até o queixo."
+    ],
+    "e": [
+      "Descer a barra atrás da cabeça.",
+      "Arquear muito a lombar."
+    ],
+    "r": "Solte o ar ao empurrar; puxe ao descer."
+  },
+  "Smith_Machine_Squat": {
+    "n": "Agachamento no Smith",
+    "s": [
+      "Barra apoiada no trapézio (não no pescoço), pés um pouco à frente da linha da barra, na largura dos ombros.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Desça como se fosse sentar, joelhos na direção dos pés, até as coxas ficarem paralelas ao chão ou um pouco abaixo.",
+      "Suba empurrando o chão com o pé inteiro."
+    ],
+    "e": [
+      "Joelhos fechando para dentro.",
+      "Calcanhar saindo do chão."
+    ],
+    "r": "Puxe o ar antes de descer; solte ao subir."
+  },
+  "Smith_Machine_Bent_Over_Row": {
+    "n": "Remada curvada no Smith",
+    "s": [
+      "Barra na altura do joelho. Segure com as mãos um pouco mais abertas que os ombros.",
+      "Incline o tronco à frente (uns 45°), costas retas e joelhos levemente dobrados.",
+      "Puxe a barra até a barriga levando os cotovelos para trás e aperte as costas 1 s.",
+      "Desça devagar até esticar os braços."
+    ],
+    "e": [
+      "Arredondar as costas.",
+      "Puxar com o tronco, balançando."
+    ],
+    "r": "Solte o ar ao puxar; puxe ao descer."
+  },
+  "Smith_Machine_Stiff-Legged_Deadlift": {
+    "n": "Stiff no Smith",
+    "s": [
+      "Barra na altura da coxa, pés na largura do quadril.",
+      "Com os joelhos levemente dobrados, leve o quadril para trás e desça a barra rente às pernas.",
+      "Desça até sentir alongar atrás da coxa (geralmente perto da canela), com as costas retas.",
+      "Suba apertando o glúteo."
+    ],
+    "e": [
+      "Arredondar as costas.",
+      "Dobrar demais os joelhos (vira agachamento)."
+    ],
+    "r": "Puxe o ar ao descer; solte ao subir."
+  },
+  "Smith_Machine_Calf_Raise": {
+    "n": "Panturrilha em pé no Smith",
+    "s": [
+      "Barra apoiada no trapézio, ponta dos pés numa anilha ou step, calcanhares para fora.",
+      "Ajuste as travas de segurança do Smith antes de começar, um pouco abaixo do ponto mais baixo do movimento.",
+      "Desça os calcanhares até alongar bem a panturrilha.",
+      "Suba o máximo que conseguir na ponta dos pés e segure 1 s em cima."
+    ],
+    "e": [
+      "Movimento curto e rápido, quicando."
+    ],
+    "r": "Solte o ar ao subir; puxe ao descer."
   }
 }

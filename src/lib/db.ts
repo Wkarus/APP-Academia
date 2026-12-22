@@ -295,6 +295,20 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj18.migracoes ?? []), 'incline-walk-v1'] })
     }
+
+    // Cadeira extensora no Inferior A (a academia tem a máquina)
+    const aj19 = await db.ajustes.get('app')
+    if (aj19 && !(aj19.migracoes ?? []).includes('extensora-v1')) {
+      const r = await db.rotinas.get('plano-inf-a')
+      const ext = BLOCO['plano-inf-a'].itens.find((x) => x.exId === 'Leg_Extensions')
+      if (r && ext && !r.itens.some((x) => x.exId === 'Leg_Extensions')) {
+        const itens = [...r.itens]
+        const pos = itens.findIndex((x) => x.exId === 'Goblet_Squat')
+        itens.splice(pos >= 0 ? pos + 1 : 0, 0, { ...ext })
+        await db.rotinas.put({ ...r, subtitulo: BLOCO['plano-inf-a'].subtitulo, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj19.migracoes ?? []), 'extensora-v1'] })
+    }
   })
 }
 
