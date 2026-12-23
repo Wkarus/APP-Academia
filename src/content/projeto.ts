@@ -53,11 +53,11 @@ export const BLOCO = {
     ],
   },
   'plano-inf-b': {
-    subtitulo: 'Curto (~40-45 min): posteriores, glúteos, uma perna de cada vez e abdômen',
+    subtitulo: 'Curto (~40 min): posteriores, coxa, uma perna de cada vez, postura do quadril e abdômen',
     itens: [
       i('Romanian_Deadlift', 4, 6, 10, 120),
-      i('Split_Squat_with_Dumbbells', 3, 8, 12, 90, { nota: 'cada perna' }),
-      i('Butt_Lift_Bridge', 4, 10, 15, 60, { nota: 'com carga, subindo aos poucos' }),
+      i('Split_Squat_with_Dumbbells', 3, 8, 12, 90, { nota: 'cada perna · passo curto, tronco reto' }),
+      i('Butt_Lift_Bridge', 3, 12, 15, 45, { nota: 'sem carga: encaixe o quadril (umbigo para dentro) e aperte 2 s em cima' }),
       i('Dumbbell_Seated_One-Leg_Calf_Raise', 4, 12, 20, 45, { nota: 'cada perna' }),
       i('Crunches', 3, 12, 15, 45, { nota: 'com anilha no peito' }),
     ],

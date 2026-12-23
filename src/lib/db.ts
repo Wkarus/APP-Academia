@@ -309,6 +309,24 @@ export async function garantirDadosIniciais(rotinasPlano: Rotina[]) {
       }
       await db.ajustes.update('app', { migracoes: [...(aj19.migracoes ?? []), 'extensora-v1'] })
     }
+
+    // Ponte de glúteo sem carga (postura, não tamanho) e búlgaro com passo curto no Inferior B
+    const aj20 = await db.ajustes.get('app')
+    if (aj20 && !(aj20.migracoes ?? []).includes('ponte-leve-v1')) {
+      const r = await db.rotinas.get('plano-inf-b')
+      if (r) {
+        const novo = new Map(BLOCO['plano-inf-b'].itens.map((x) => [x.exId, x]))
+        const itens = r.itens.map((x) => {
+          const n = novo.get(x.exId)
+          if (!n) return x
+          if (x.exId === 'Butt_Lift_Bridge') return { ...x, series: n.series, repMin: n.repMin, repMax: n.repMax, descansoSeg: n.descansoSeg, nota: n.nota }
+          if (x.exId === 'Split_Squat_with_Dumbbells') return { ...x, nota: n.nota }
+          return x
+        })
+        await db.rotinas.put({ ...r, subtitulo: BLOCO['plano-inf-b'].subtitulo, itens })
+      }
+      await db.ajustes.update('app', { migracoes: [...(aj20.migracoes ?? []), 'ponte-leve-v1'] })
+    }
   })
 }
 
